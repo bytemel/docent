@@ -170,7 +170,7 @@ export default function Home() {
             </div>
             <dl className="grid content-start gap-x-10 gap-y-9 sm:grid-cols-2 lg:pt-3">
               {landing.phones.facts.map((f) => (
-                <div key={f.title} className="border-t-[3px] border-ink pt-4">
+                <div key={f.title} className="border-t border-line pt-4">
                   <dt className="text-xl font-extrabold">{f.title}</dt>
                   <dd className="mt-1.5 leading-relaxed text-pretty text-ink-2">{f.body}</dd>
                 </div>

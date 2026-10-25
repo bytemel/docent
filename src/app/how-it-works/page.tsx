@@ -234,7 +234,7 @@ export default function HowItWorks() {
           <ChapterHead icon={ShieldCheck} title={guide.offline.title} lead="" />
           <dl className="mt-10 grid gap-x-10 gap-y-8 md:grid-cols-3">
             {guide.offline.points.map((p) => (
-              <div key={p.title} className="border-t-[3px] border-ink pt-4">
+              <div key={p.title} className="border-t border-line pt-4">
                 <dt className="text-xl font-extrabold text-balance">{p.title}</dt>
                 <dd className="mt-2 leading-relaxed text-pretty text-ink-2">{p.body}</dd>
               </div>
