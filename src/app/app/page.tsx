@@ -16,7 +16,7 @@ const WHY_ICON: Icon[] = [LockSimple, SpeakerSimpleHigh, LinkSimple];
 
 function Steps({ title, steps, icon: I }: { title: string; steps: string[]; icon: Icon }) {
   return (
-    <div className="min-w-0 rounded-[18px] border-[1.5px] border-line bg-surface p-5 sm:p-6">
+    <div className="min-w-0 rounded-[1.125rem] border-[1.5px] border-line bg-surface p-5 sm:p-6">
       <h3 className="flex items-center gap-2.5 text-xl font-extrabold">
         <I size={24} weight="bold" aria-hidden />
         {title}
@@ -24,7 +24,7 @@ function Steps({ title, steps, icon: I }: { title: string; steps: string[]; icon
       <ol className="mt-4 grid gap-3">
         {steps.map((s, i) => (
           <li key={s} className="grid grid-cols-[2.25rem_minmax(0,1fr)] items-start gap-3">
-            <span className="num grid size-9 place-items-center rounded-[10px] bg-surface-2 font-bold">{i + 1}</span>
+            <span className="num grid size-9 place-items-center rounded-[0.625rem] bg-surface-2 font-bold">{i + 1}</span>
             <span className="pt-1.5 text-pretty">{s}</span>
           </li>
         ))}
@@ -54,7 +54,7 @@ export default function AppPage() {
                 const I = WHY_ICON[i];
                 return (
                   <li key={w.title} className="flex gap-4 py-5 first:pt-0 last:pb-0">
-                    <span className="grid size-12 shrink-0 place-items-center rounded-[14px] bg-accent text-accent-ink">
+                    <span className="grid size-12 shrink-0 place-items-center rounded-[0.875rem] bg-accent text-accent-ink">
                       <I size={26} weight="bold" aria-hidden />
                     </span>
                     <span className="min-w-0">

@@ -40,9 +40,9 @@ export default function LandmarksTab(p: Props) {
       )}
       {host.length ? (
         <section className="flex flex-col gap-2">
-          <h3 className="text-[15px] font-bold text-ink">{t.yourLandmarks}</h3>
+          <h3 className="text-[0.9375rem] font-bold text-ink">{t.yourLandmarks}</h3>
           {host.map((l) => (
-            <div key={l.id} className="flex flex-col gap-2 rounded-[18px] border border-line p-3">
+            <div key={l.id} className="flex flex-col gap-2 rounded-[1.125rem] border border-line p-3">
               <label htmlFor={`lm-${l.id}`} className="text-sm font-semibold text-ink-2">
                 {t.landmarkLabel}
               </label>
@@ -77,7 +77,7 @@ export default function LandmarksTab(p: Props) {
         </section>
       ) : null}
       <section className="flex flex-col gap-2">
-        <h3 className="text-[15px] font-bold text-ink">{t.mapLandmarks}</h3>
+        <h3 className="text-[0.9375rem] font-bold text-ink">{t.mapLandmarks}</h3>
         {map.length === 0 ? (
           <p className="text-sm text-ink-3 text-pretty" aria-live="polite">
             {p.loading ? t.landmarksLoading : t.landmarksEmpty}
@@ -123,7 +123,7 @@ function DraftForm({ onAdd, onCancel }: { onAdd(label: string, note: string): vo
   const [error, setError] = useState(false);
   return (
     <form
-      className="flex flex-col gap-2 rounded-[18px] border border-line p-3"
+      className="flex flex-col gap-2 rounded-[1.125rem] border border-line p-3"
       onSubmit={(e) => {
         e.preventDefault();
         if (!label.trim()) {

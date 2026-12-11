@@ -79,11 +79,11 @@ export default function StepPlates({ steps, segments, onEdit, onReset }: Props) 
         const open = editing === s.id;
         return (
           <li key={s.id} className="sign flex gap-3 p-3">
-            <span className="grid size-12 shrink-0 place-items-center rounded-[12px] bg-accent text-accent-ink">
+            <span className="grid size-12 shrink-0 place-items-center rounded-[0.75rem] bg-accent text-accent-ink">
               <Glyph size={30} weight="bold" aria-hidden />
             </span>
             <div className="flex min-w-0 flex-1 flex-col gap-1">
-              <p className="num flex items-center gap-2 text-[12px] leading-none opacity-75">
+              <p className="num flex items-center gap-2 text-[0.8125rem] leading-none opacity-75">
                 <span>{String(i + 1).padStart(2, "0")}</span>
                 {s.atM > 0 ? (
                   <>
@@ -99,7 +99,7 @@ export default function StepPlates({ steps, segments, onEdit, onReset }: Props) 
                   </label>
                   <textarea
                     id={`step-${s.id}`}
-                    className="field resize-none py-2 text-[16px] font-semibold leading-snug"
+                    className="field resize-none py-2 text-[1rem] font-semibold leading-snug"
                     rows={3}
                     autoFocus
                     value={s.text}
@@ -107,7 +107,7 @@ export default function StepPlates({ steps, segments, onEdit, onReset }: Props) 
                   />
                 </>
               ) : (
-                <p className="text-[17px] font-bold leading-snug text-pretty">{s.text}</p>
+                <p className="text-[1.0625rem] font-bold leading-snug text-pretty">{s.text}</p>
               )}
               {s.edited ? (
                 <button
@@ -122,7 +122,7 @@ export default function StepPlates({ steps, segments, onEdit, onReset }: Props) 
             <div className="-my-1 -mr-1 flex shrink-0 gap-0.5 self-start">
               <button
                 type="button"
-                className="grid size-11 place-items-center rounded-[12px] hover:bg-[color-mix(in_srgb,var(--sign-ink)_14%,transparent)]"
+                className="grid size-11 place-items-center rounded-[0.75rem] hover:bg-[color-mix(in_srgb,var(--sign-ink)_14%,transparent)]"
                 aria-label={`${t.hearIt}: ${s.text}`}
                 title={t.hearIt}
                 onClick={() => hear(s.text)}
@@ -131,7 +131,7 @@ export default function StepPlates({ steps, segments, onEdit, onReset }: Props) 
               </button>
               <button
                 type="button"
-                className="grid size-11 place-items-center rounded-[12px] hover:bg-[color-mix(in_srgb,var(--sign-ink)_14%,transparent)] aria-pressed:bg-[color-mix(in_srgb,var(--sign-ink)_18%,transparent)]"
+                className="grid size-11 place-items-center rounded-[0.75rem] hover:bg-[color-mix(in_srgb,var(--sign-ink)_14%,transparent)] aria-pressed:bg-[color-mix(in_srgb,var(--sign-ink)_18%,transparent)]"
                 aria-label={open ? t.doneEditing : t.editStep}
                 aria-pressed={open}
                 title={open ? t.doneEditing : t.editStep}

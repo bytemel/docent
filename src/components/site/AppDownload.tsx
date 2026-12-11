@@ -31,7 +31,7 @@ export default function AppDownload() {
 
   return (
     <div className="grid gap-4 md:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]">
-      <div className="flex flex-col justify-between gap-6 rounded-[18px] bg-accent p-6 text-accent-ink sm:p-8">
+      <div className="flex flex-col justify-between gap-6 rounded-[1.125rem] bg-accent p-6 text-accent-ink sm:p-8">
         <div className="flex items-center gap-3">
           <AndroidLogo size={36} weight="fill" aria-hidden />
           <p className="text-2xl font-black tracking-[-0.02em]">{t.android.title}</p>
@@ -48,7 +48,7 @@ export default function AppDownload() {
           <p className="text-lg font-bold text-pretty">{t.android.pending}</p>
         )}
       </div>
-      <div className="flex flex-col justify-between gap-6 rounded-[18px] border-[1.5px] border-line bg-surface p-6 sm:p-8">
+      <div className="flex flex-col justify-between gap-6 rounded-[1.125rem] border-[1.5px] border-line bg-surface p-6 sm:p-8">
         <div className="flex items-center gap-3">
           <AppleLogo size={36} weight="fill" aria-hidden />
           <p className="text-2xl font-black tracking-[-0.02em]">{t.iphone.title}</p>

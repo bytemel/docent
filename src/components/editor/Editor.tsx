@@ -12,7 +12,7 @@ import {
 } from "@phosphor-icons/react";
 import VoiceToggle from "@/components/ui/VoiceToggle";
 import { shareUrl } from "@/lib/share";
-import { NAIROBI } from "@/lib/map";
+import { NAIROBI, remPx } from "@/lib/map";
 import { t } from "@/strings/editor";
 import EditorMap, { type MapApi } from "./EditorMap";
 import Sheet from "./Sheet";
@@ -54,7 +54,7 @@ export default function Editor({ search = "" }: { search?: string }) {
       const h = sheet.getBoundingClientRect().height;
       root.style.setProperty("--dc-sheet", `${h}px`);
       const desktop = window.matchMedia("(min-width: 1024px)").matches;
-      mapApi.current?.setObscured({ top: 64, right: 0, left: desktop ? 424 : 0, bottom: desktop ? 0 : h });
+      mapApi.current?.setObscured({ top: remPx(64), right: 0, left: desktop ? remPx(424) : 0, bottom: desktop ? 0 : h });
     });
     ro.observe(sheet);
     return () => ro.disconnect();
@@ -75,7 +75,7 @@ export default function Editor({ search = "" }: { search?: string }) {
   useEffect(() => {
     if (!mapReady) return;
     const mq = window.matchMedia("(min-width: 1024px)");
-    const apply = () => mapApi.current?.setBase({ top: 0, right: 0, bottom: 0, left: mq.matches ? 424 : 0 });
+    const apply = () => mapApi.current?.setBase({ top: 0, right: 0, bottom: 0, left: mq.matches ? remPx(424) : 0 });
     apply();
     mq.addEventListener("change", apply);
     return () => mq.removeEventListener("change", apply);
@@ -150,7 +150,7 @@ export default function Editor({ search = "" }: { search?: string }) {
     setSnapshot({ key, url: null });
     const desktop = window.matchMedia("(min-width: 1024px)").matches;
     api
-      .snapshot({ top: 72, left: desktop ? 424 : 28, right: 28, bottom: 28 })
+      .snapshot({ top: remPx(72), left: desktop ? remPx(424) : 28, right: 28, bottom: 28 })
       .then((shot) => setSnapshot((cur) => (cur?.key === key ? { key, url: shot } : cur)));
   }, [snapKey]);
 
@@ -184,10 +184,10 @@ export default function Editor({ search = "" }: { search?: string }) {
       {e.phase !== "resume" ? <Rail stage={stage} reachable={reachable} onGo={go} /> : null}
       <div className="mt-3 flex items-center gap-3">
         <div className="min-w-0 flex-1">
-          <h2 className="text-[20px] font-extrabold leading-[1.1] tracking-[-0.02em] text-ink min-[400px]:text-[22px]">
+          <h2 className="text-[1.25rem] font-extrabold leading-[1.1] tracking-[-0.02em] text-ink min-[400px]:text-[1.375rem]">
             {copy.title}
           </h2>
-          <p className="mt-1 text-[14px] leading-snug text-ink-2 [@media(max-height:700px)]:hidden text-pretty">{copy.lead}</p>
+          <p className="mt-1 text-[0.875rem] leading-snug text-ink-2 [@media(max-height:700px)]:hidden text-pretty">{copy.lead}</p>
         </div>
         {stage === "directions" && editing && e.steps.length ? (
           <button type="button" className="btn shrink-0 px-3" onClick={() => hearAll(e.steps)} aria-label={t.hearAll}>
@@ -206,7 +206,7 @@ export default function Editor({ search = "" }: { search?: string }) {
 
   const footer =
     e.phase === "resume" || !editing ? null : stage === "send" ? (
-      <SendActions url={url} title={e.fullDoc.title} />
+      <SendActions url={url} doc={e.fullDoc} />
     ) : (
       <button
         type="button"
@@ -277,7 +277,7 @@ export default function Editor({ search = "" }: { search?: string }) {
       <div className="flex flex-col gap-6">
         <StepPlates steps={e.steps} segments={e.doc.segments} onEdit={a.editStep} onReset={a.resetStep} />
         <section className="flex flex-col gap-1.5" aria-labelledby="arrival-h">
-          <h3 id="arrival-h" className="text-[17px] font-bold text-ink">
+          <h3 id="arrival-h" className="text-[1.0625rem] font-bold text-ink">
             {t.arrivalHeading}
           </h3>
           <label htmlFor="details-arrival" className="text-sm font-semibold text-ink-2">
@@ -293,7 +293,7 @@ export default function Editor({ search = "" }: { search?: string }) {
           />
         </section>
         <section className="flex flex-col gap-3" aria-labelledby="landmarks-h">
-          <h3 id="landmarks-h" className="text-[17px] font-bold text-ink">
+          <h3 id="landmarks-h" className="text-[1.0625rem] font-bold text-ink">
             {t.landmarksHeading}
           </h3>
           <LandmarksTab
@@ -353,7 +353,7 @@ export default function Editor({ search = "" }: { search?: string }) {
         <Link href="/" className="btn btn-icon pointer-events-auto shrink-0 shadow-float" aria-label={t.back} title={t.back}>
           <ArrowLeftIcon size={20} weight="bold" aria-hidden />
         </Link>
-        <p className="panel pointer-events-auto hidden min-h-11 items-center px-4 text-[15px] font-extrabold tracking-[-0.01em] sm:flex">
+        <p className="panel pointer-events-auto hidden min-h-11 items-center px-4 text-[0.9375rem] font-extrabold tracking-[-0.01em] sm:flex">
           {t.pageTitle}
         </p>
         <div className="ml-auto flex shrink-0 items-center gap-2">
@@ -386,7 +386,7 @@ export default function Editor({ search = "" }: { search?: string }) {
       </header>
 
       {hint || e.notice || e.selectedVia ? (
-        <div className="pointer-events-none absolute inset-x-2 top-[64px] z-30 flex justify-center lg:left-[424px]">
+        <div className="pointer-events-none absolute inset-x-2 top-[4rem] z-30 flex justify-center lg:left-[26.5rem]">
           <div role="status" className="panel pointer-events-auto flex max-w-md flex-wrap items-center gap-2 px-3 py-2 text-sm">
             {e.selectedVia && !hint ? (
               <>

@@ -49,7 +49,7 @@ function Chapter({ id, tone, children }: { id: string; tone?: "surface"; childre
 function ChapterHead({ icon: I, title, lead }: { icon: Icon; title: string; lead: string }) {
   return (
     <header className="max-w-3xl">
-      <span className="grid size-14 place-items-center rounded-[14px] bg-accent text-accent-ink">
+      <span className="grid size-14 place-items-center rounded-[0.875rem] bg-accent text-accent-ink">
         <I size={30} weight="bold" aria-hidden />
       </span>
       <h2 className="mt-5 text-[1.6rem] font-black leading-[1.04] tracking-[-0.02em] text-balance min-[360px]:text-[2.1rem] sm:text-[3rem]">{title}</h2>
@@ -88,8 +88,8 @@ export default function HowItWorks() {
                 const I = CHAPTER_ICON[c.id];
                 return (
                   <li key={c.id}>
-                    <a href={`#${c.id}`} className="group flex min-h-16 items-center gap-4 rounded-[12px] px-3 py-3">
-                      <span className="grid size-11 shrink-0 place-items-center rounded-[12px] bg-sign-ink text-sign">
+                    <a href={`#${c.id}`} className="group flex min-h-16 items-center gap-4 rounded-[0.75rem] px-3 py-3">
+                      <span className="grid size-11 shrink-0 place-items-center rounded-[0.75rem] bg-sign-ink text-sign">
                         <I size={22} weight="bold" aria-hidden />
                       </span>
                       <span className="min-w-0 flex-1">
@@ -110,13 +110,13 @@ export default function HowItWorks() {
           <div className="mt-14 grid gap-14 lg:grid-cols-2 lg:gap-x-16 lg:gap-y-16">
             <Block title={d.moving.title}>
               <p>{d.moving.body}</p>
-              <ul className="mt-5 divide-y divide-line rounded-[18px] border-[1.5px] border-line bg-bg">
+              <ul className="mt-5 divide-y divide-line rounded-[1.125rem] border-[1.5px] border-line bg-bg">
                 {ACTIVITY_ORDER.map((a) => {
                   const I = ACTIVITY_ICON[a];
                   const info = ACTIVITIES[a];
                   return (
                     <li key={a} className="grid grid-cols-[auto_minmax(0,1fr)] items-center gap-x-4 px-4 py-3 sm:grid-cols-[auto_minmax(0,1fr)_auto]">
-                      <span className="grid size-11 place-items-center rounded-[12px] bg-surface-2 text-ink">
+                      <span className="grid size-11 place-items-center rounded-[0.75rem] bg-surface-2 text-ink">
                         <I size={24} weight="bold" aria-hidden />
                       </span>
                       <span className="min-w-0">
@@ -134,14 +134,14 @@ export default function HowItWorks() {
 
             <Block title={d.options.title}>
               <p>{d.options.body}</p>
-              <div className="mt-5 grid gap-3 rounded-[18px] border-[1.5px] border-line bg-bg p-4 sm:p-5">
+              <div className="mt-5 grid gap-3 rounded-[1.125rem] border-[1.5px] border-line bg-bg p-4 sm:p-5">
                 {[
                   { tag: "Shortest", time: d.options.tagTime, selected: true, body: d.options.shortestBody },
                   { tag: d.options.exampleLonger, time: d.options.tagTimeLonger, selected: false, body: d.options.longerBody },
                 ].map((o) => (
                   <div key={o.tag} className="grid grid-cols-[7rem_minmax(0,1fr)] items-center gap-4">
                     <span
-                      className={`min-h-11 whitespace-nowrap rounded-[10px] border-[1.5px] px-2 py-1 text-[13px] font-bold leading-tight shadow-float ${
+                      className={`min-h-11 whitespace-nowrap rounded-[0.625rem] border-[1.5px] px-2 py-1 text-[0.8125rem] font-bold leading-tight shadow-float ${
                         o.selected ? "border-sign bg-sign text-sign-ink" : "border-line bg-surface text-ink"
                       }`}
                     >
@@ -187,8 +187,8 @@ export default function HowItWorks() {
           <h3 className="mt-14 text-xl font-extrabold sm:text-2xl">{s.stagesTitle}</h3>
           <ol className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
             {STAGES.map((st, i) => (
-              <li key={st.rail} className="flex gap-4 rounded-[18px] border-[1.5px] border-line bg-surface p-4 lg:flex-col lg:p-5">
-                <span className="num grid size-11 shrink-0 place-items-center rounded-[12px] bg-accent text-lg font-bold text-accent-ink">{i + 1}</span>
+              <li key={st.rail} className="flex gap-4 rounded-[1.125rem] border-[1.5px] border-line bg-surface p-4 lg:flex-col lg:p-5">
+                <span className="num grid size-11 shrink-0 place-items-center rounded-[0.75rem] bg-accent text-lg font-bold text-accent-ink">{i + 1}</span>
                 <span className="min-w-0">
                   <span className="block text-lg font-extrabold">{st.rail}</span>
                   <span className="mt-1 block text-[0.9375rem] leading-relaxed text-balance text-ink-2">{st.lead}</span>
@@ -202,7 +202,7 @@ export default function HowItWorks() {
               <p>{s.askBody}</p>
               <ol className="mt-5 grid gap-2">
                 {editor.ask.steps.map((step, i) => (
-                  <li key={step} className="flex min-h-12 items-center gap-3 rounded-[14px] bg-surface-2 px-4 py-2 font-semibold text-ink">
+                  <li key={step} className="flex min-h-12 items-center gap-3 rounded-[0.875rem] bg-surface-2 px-4 py-2 font-semibold text-ink">
                     <span className="num text-ink-3">{i + 1}</span>
                     {step}
                   </li>

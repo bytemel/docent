@@ -64,20 +64,20 @@ export function Summary({ doc, heading, compact = false }: { doc: RouteDoc; head
       <Title
         className={
           compact
-            ? "text-[20px] font-extrabold leading-[1.1] tracking-[-0.01em] text-ink text-balance"
-            : "text-[28px] font-extrabold leading-[1.05] tracking-[-0.02em] text-ink text-balance sm:text-[34px]"
+            ? "text-[1.25rem] font-extrabold leading-[1.1] tracking-[-0.01em] text-ink text-balance"
+            : "text-[1.75rem] font-extrabold leading-[1.05] tracking-[-0.02em] text-ink text-balance sm:text-[2.125rem]"
         }
       >
         {doc.title || PLAYER.untitled}
       </Title>
       {from && to && !compact ? (
-        <ol className="flex flex-col gap-1.5 text-[15px]">
+        <ol className="flex flex-col gap-1.5 text-[0.9375rem]">
           <li className="flex min-w-0 items-start gap-2.5 text-ink-2">
-            <span aria-hidden="true" className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-[6px] bg-sign text-xs font-extrabold lg:text-[11px] text-sign-ink">A</span>
+            <span aria-hidden="true" className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-[0.375rem] bg-sign text-[0.8125rem] font-extrabold text-sign-ink">A</span>
             <span className="min-w-0 line-clamp-2 text-pretty">{from}</span>
           </li>
           <li className="flex min-w-0 items-start gap-2.5 font-semibold text-ink">
-            <span aria-hidden="true" className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-[6px] bg-accent text-xs font-extrabold lg:text-[11px] text-accent-ink">B</span>
+            <span aria-hidden="true" className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-[0.375rem] bg-accent text-[0.8125rem] font-extrabold text-accent-ink">B</span>
             <span className="min-w-0 line-clamp-2 text-pretty">{to}</span>
           </li>
         </ol>
@@ -85,12 +85,12 @@ export function Summary({ doc, heading, compact = false }: { doc: RouteDoc; head
       <div className="flex flex-wrap items-end gap-x-6 gap-y-3">
         <dl className="flex gap-6">
           <div>
-            <dt className="text-xs font-semibold text-ink-2">{PLAYER.distance}</dt>
-            <dd className="num text-[22px] font-bold leading-tight text-ink">{formatDistance(distanceM)}</dd>
+            <dt className="text-[0.8125rem] font-semibold text-ink-2">{PLAYER.distance}</dt>
+            <dd className="num text-[1.375rem] font-bold leading-tight text-ink">{formatDistance(distanceM)}</dd>
           </div>
           <div>
-            <dt className="text-xs font-semibold text-ink-2">{PLAYER.time}</dt>
-            <dd className="text-[22px] font-bold leading-tight text-ink">
+            <dt className="text-[0.8125rem] font-semibold text-ink-2">{PLAYER.time}</dt>
+            <dd className="text-[1.375rem] font-bold leading-tight text-ink">
               <span className="mr-1.5 text-sm font-semibold text-ink-2">{PLAYER.about}</span>
               <span className="num">{formatDuration(durationS)}</span>
             </dd>
@@ -152,11 +152,11 @@ export function StepList({
         const content = (
           <>
             <GlyphTile glyph={glyphs[i] ?? "straight"} size="sm" tone={on ? "accent" : "plain"} />
-            <span className={on ? "flex-1 text-[15px] font-bold leading-snug text-pretty" : "flex-1 text-[15px] leading-snug text-ink text-pretty"}>
+            <span className={on ? "flex-1 text-[0.9375rem] font-bold leading-snug text-pretty" : "flex-1 text-[0.9375rem] leading-snug text-ink text-pretty"}>
               {plateText(s.text)}
             </span>
             {leg ? (
-              <span className={on ? "shrink-0 pt-0.5 text-right text-xs font-semibold opacity-80" : "shrink-0 pt-0.5 text-right text-xs font-semibold text-ink-2"}>
+              <span className={on ? "shrink-0 pt-0.5 text-right text-[0.8125rem] font-semibold opacity-80" : "shrink-0 pt-0.5 text-right text-[0.8125rem] font-semibold text-ink-2"}>
                 {PLAYER.inDistance} <span className="num">{formatDistance(leg)}</span>
               </span>
             ) : null}
@@ -164,7 +164,7 @@ export function StepList({
         );
         const cls = on
           ? "sign flex w-full items-start gap-3 px-3 py-2.5 text-left"
-          : "flex w-full items-start gap-3 rounded-[18px] border-[1.5px] border-line bg-surface px-3 py-2.5 text-left transition-colors hover:border-ink-3";
+          : "flex w-full items-start gap-3 rounded-[1.125rem] border-[1.5px] border-line bg-surface px-3 py-2.5 text-left transition-colors hover:border-ink-3";
         return (
           <li key={s.id} aria-current={on ? "step" : undefined}>
             {onPick ? (
@@ -200,9 +200,9 @@ export function EndCard({
     <div className={flat ? "flex w-full flex-col gap-4" : "panel flex w-full max-w-sm flex-col gap-4 p-5"}>
       <div className="flex items-center gap-3">
         <GlyphTile glyph="arrive" size="lg" />
-        <h2 className="text-[24px] font-extrabold leading-tight tracking-[-0.01em] text-ink">{PLAYER.arrivalHeading}</h2>
+        <h2 className="text-[1.5rem] font-extrabold leading-tight tracking-[-0.01em] text-ink">{PLAYER.arrivalHeading}</h2>
       </div>
-      {note ? <p className="whitespace-pre-line text-[16px] leading-relaxed text-ink text-pretty">{note}</p> : null}
+      {note ? <p className="whitespace-pre-line text-[1rem] leading-relaxed text-ink text-pretty">{note}</p> : null}
       <div className="flex flex-col gap-2">
         {directionsHref ? (
           <Link className="btn btn-primary btn-lg w-full" href={directionsHref}>
@@ -258,7 +258,7 @@ export function StaticView({
     variant === "preview"
       ? "fixed inset-0 z-50 overflow-y-auto bg-bg"
       : embed
-        ? "h-full w-full overflow-y-auto rounded-[18px] bg-surface"
+        ? "h-full w-full overflow-y-auto rounded-[1.125rem] bg-surface"
         : "min-h-dvh w-full bg-bg";
   return (
     <div className={shell}>
@@ -273,7 +273,7 @@ export function StaticView({
         </button>
       ) : null}
       <div className="mx-auto flex w-full max-w-xl flex-col gap-5 px-4 py-6">
-        <p role="status" className="sign p-4 text-[15px] font-semibold">
+        <p role="status" className="sign p-4 text-[0.9375rem] font-semibold">
           {note}
         </p>
         <Summary doc={doc} heading={variant === "page"} />

@@ -208,37 +208,37 @@ export default function LiveWatch({ id, doc, name, fake }: LiveWatchProps) {
           </p>
         </div>
       )}
-      <div className="absolute inset-x-3 top-[max(0.75rem,env(safe-area-inset-top))] z-10 md:inset-x-auto md:left-4 md:w-[400px]">
+      <div className="absolute inset-x-3 top-[max(0.75rem,env(safe-area-inset-top))] z-10 md:inset-x-auto md:left-4 md:w-[25rem]">
         <div className="sign flex items-center gap-4 p-4 shadow-float" role="status" aria-live="polite">
           <span
-            className={`flex size-20 shrink-0 items-center justify-center rounded-[14px] ${line.on || arrived ? "bg-accent text-accent-ink" : "border-2 border-current opacity-80"}`}
+            className={`flex size-20 shrink-0 items-center justify-center rounded-[0.875rem] ${line.on || arrived ? "bg-accent text-accent-ink" : "border-2 border-current opacity-80"}`}
             aria-hidden
           >
             <PlateIcon size={48} weight="bold" />
           </span>
           <span className="min-w-0 flex-1">
             {progress && !arrived ? (
-              <span className="num block text-[38px] leading-none font-bold">
+              <span className="num block text-[2.375rem] leading-none font-bold">
                 {leftNum}
                 <span className="ml-1 text-[0.55em]">{leftUnit}</span>
               </span>
             ) : null}
-            <span className="mt-1 block text-[20px] leading-tight font-bold text-balance">
+            <span className="mt-1 block text-[1.25rem] leading-tight font-bold text-balance">
               {arrived ? LIVE_COPY.arrived(who) : line.text}
             </span>
             {progress && !arrived && status !== "stopped" ? (
-              <span className="mt-1.5 block text-[15px] font-medium opacity-75">{LIVE_COPY.arrivesAt(eta)}</span>
+              <span className="mt-1.5 block text-[0.9375rem] font-medium opacity-75">{LIVE_COPY.arrivesAt(eta)}</span>
             ) : null}
           </span>
         </div>
       </div>
       <section
         ref={panelRef}
-        className="panel absolute inset-x-0 bottom-0 z-10 rounded-b-none p-4 pb-[max(1rem,env(safe-area-inset-bottom))] md:inset-x-auto md:bottom-4 md:left-4 md:w-[400px] md:rounded-b-[18px]"
+        className="panel absolute inset-x-0 bottom-0 z-10 rounded-b-none p-4 pb-[max(1rem,env(safe-area-inset-bottom))] md:inset-x-auto md:bottom-4 md:left-4 md:w-[25rem] md:rounded-b-[1.125rem]"
         aria-label={LIVE_COPY.eyebrow}
       >
         <div className="flex items-center justify-between gap-3">
-          <h1 className="min-w-0 truncate text-[17px] font-extrabold tracking-[-0.01em]">
+          <h1 className="min-w-0 truncate text-[1.0625rem] font-extrabold tracking-[-0.01em]">
             {doc.title.trim() || LIVE_COPY.untitled}
           </h1>
           <Link href="/" aria-label={brand.name} className="-m-2 inline-flex size-11 shrink-0 items-center justify-center rounded-md">
@@ -249,20 +249,20 @@ export default function LiveWatch({ id, doc, name, fake }: LiveWatchProps) {
           <dl className="mt-3 grid grid-cols-3 gap-2">
             {stats.map((x) => (
               <div key={x.k} className="min-w-0">
-                <dt className="text-[13px] font-semibold text-ink-3">{x.k}</dt>
-                <dd className="truncate text-[18px] leading-tight font-bold">
+                <dt className="text-[0.8125rem] font-semibold text-ink-3">{x.k}</dt>
+                <dd className="truncate text-[1.125rem] leading-tight font-bold">
                   <span className={x.u ? "num" : ""}>{x.v}</span>
-                  {x.u ? <span className="ml-0.5 text-[13px] font-semibold text-ink-2">{x.u}</span> : null}
+                  {x.u ? <span className="ml-0.5 text-[0.8125rem] font-semibold text-ink-2">{x.u}</span> : null}
                 </dd>
               </div>
             ))}
           </dl>
         ) : null}
         {offRoute && view ? (
-          <p className="mt-3 text-[15px] font-medium text-ink-2">{LIVE_COPY.offRoute(formatDistance(view.offRouteM))}</p>
+          <p className="mt-3 text-[0.9375rem] font-medium text-ink-2">{LIVE_COPY.offRoute(formatDistance(view.offRouteM))}</p>
         ) : null}
         {arrived ? (
-          <p className="mt-3 flex items-center gap-2 text-[15px] text-ink-2">
+          <p className="mt-3 flex items-center gap-2 text-[0.9375rem] text-ink-2">
             <Check size={18} weight="bold" className="text-ok" aria-hidden />
             {LIVE_COPY.arrived(who)}
           </p>
@@ -277,7 +277,7 @@ export default function LiveWatch({ id, doc, name, fake }: LiveWatchProps) {
             {LIVE_COPY.copyLink}
           </button>
         </div>
-        <p className="mt-3 flex items-start gap-2 text-[13px] leading-relaxed text-pretty text-ink-3">
+        <p className="mt-3 flex items-start gap-2 text-[0.8125rem] leading-relaxed text-pretty text-ink-3">
           <ShieldCheck size={16} className="mt-px shrink-0" aria-hidden />
           {LIVE_COPY.privacy}
         </p>

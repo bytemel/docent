@@ -1,7 +1,7 @@
 import { Signpost } from "@phosphor-icons/react/dist/ssr";
-import Link from "next/link";
 import type { ReactNode } from "react";
 import LostRoute from "@/components/landing/LostRoute";
+import HomeLink from "@/components/site/HomeLink";
 import { MARK_HEAD, MARK_PATH } from "@/components/landing/markPaths";
 import { brand, notFound } from "@/strings/common";
 
@@ -18,10 +18,10 @@ export function Mark({ className = "size-8" }: { className?: string }) {
 
 export function Wordmark() {
   return (
-    <Link href="/" className="inline-flex min-h-11 items-center gap-2.5 self-start rounded-[14px] text-ink">
+    <HomeLink className="inline-flex min-h-11 items-center gap-2.5 self-start rounded-[0.875rem] text-ink">
       <Mark />
       <span className="text-[1.3rem] font-extrabold tracking-[-0.02em]">{brand.name}</span>
-    </Link>
+    </HomeLink>
   );
 }
 
@@ -30,8 +30,8 @@ const ARROW =
 
 const ACTIONS_CSS = `
 .msg-actions{display:grid;gap:.75rem}
-.msg-actions>a,.msg-actions>button{display:flex;align-items:center;justify-content:space-between;gap:.75rem;width:100%;min-height:56px;padding:0 1.125rem;border-radius:16px;font-size:1.0625rem;text-align:left;white-space:normal}
-.msg-actions>a::after,.msg-actions>button::after{content:"";flex:none;width:20px;height:20px;background:currentColor;-webkit-mask:${ARROW} center/contain no-repeat;mask:${ARROW} center/contain no-repeat}
+.msg-actions>a,.msg-actions>button{display:flex;align-items:center;justify-content:space-between;gap:.75rem;width:100%;min-height:3.5rem;padding:0 1.125rem;border-radius:1rem;font-size:1.0625rem;text-align:left;white-space:normal}
+.msg-actions>a::after,.msg-actions>button::after{content:"";flex:none;width:1.25rem;height:1.25rem;background:currentColor;-webkit-mask:${ARROW} center/contain no-repeat;mask:${ARROW} center/contain no-repeat}
 `;
 
 export function MessagePage({

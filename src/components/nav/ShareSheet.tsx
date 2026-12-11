@@ -53,17 +53,17 @@ export default function ShareSheet({ share, getDoc, onShare, onClose, ref }: Pro
       ref={ref}
       role="dialog"
       aria-label={NAV.shareLive}
-      className="panel absolute inset-x-3 bottom-3 z-20 p-5 md:inset-x-auto md:left-4 md:bottom-4 md:w-[400px]"
+      className="panel absolute inset-x-3 bottom-3 z-20 p-5 md:inset-x-auto md:left-4 md:bottom-4 md:w-[25rem]"
     >
       <div className="flex items-start justify-between gap-3">
-        <h2 className="text-[22px] leading-tight font-extrabold tracking-[-0.02em]">
+        <h2 className="text-[1.375rem] leading-tight font-extrabold tracking-[-0.02em]">
           {share ? NAV.sharing : NAV.shareLive}
         </h2>
         <button type="button" className="btn btn-ghost btn-icon -mt-2 -mr-2" onClick={onClose} aria-label={NAV.close}>
           <X size={20} weight="bold" aria-hidden />
         </button>
       </div>
-      <p className="mt-2 text-[15px] text-pretty text-ink-2">{NAV.shareHint}</p>
+      <p className="mt-2 text-[0.9375rem] text-pretty text-ink-2">{NAV.shareHint}</p>
       {share ? (
         <>
           <input className="field num mt-4 text-sm" readOnly value={share.watchUrl} aria-label={NAV.copy} onFocus={(e) => e.currentTarget.select()} />

@@ -36,6 +36,22 @@ export default function SiteFooter() {
           </ul>
         </nav>
       </div>
+      <nav aria-labelledby="more-tools-h" className="border-t border-line">
+        <div className="mx-auto w-full max-w-6xl px-5 py-6 sm:px-8">
+          <h2 id="more-tools-h" className="text-sm font-bold text-ink">
+            {site.moreTools}
+          </h2>
+          <ul className="mt-1 flex flex-wrap gap-x-5">
+            {site.moreToolsList.map((l) => (
+              <li key={l.href}>
+                <a href={l.href} className={linkClass}>
+                  {l.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </nav>
       <div className="border-t border-line">
         <div className="mx-auto flex w-full max-w-6xl flex-col gap-2 px-5 py-6 text-sm text-ink-3 sm:flex-row sm:justify-between sm:px-8">
           <p>

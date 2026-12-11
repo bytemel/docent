@@ -11,6 +11,7 @@ import {
 } from "@phosphor-icons/react";
 import type { RouteDoc, Walker } from "@/lib/types";
 import { formatDistance, formatDuration } from "@/lib/geo";
+import { MODES } from "@/lib/modes";
 import RouteSketch from "@/components/landing/RouteSketch";
 import { t } from "@/strings/editor";
 import { MODE_ICON } from "./RouteStage";
@@ -18,11 +19,18 @@ import { MODE_ICON } from "./RouteStage";
 const WALKERS: Walker[] = ["neutral", "man", "woman"];
 const noop = () => () => undefined;
 
-export function whatsappHref(title: string, url: string) {
-  return `https://wa.me/?text=${encodeURIComponent(`${title}\n${url}`)}`;
+export function shareText(doc: RouteDoc): string {
+  const total = doc.segments.reduce((a, s) => a + s.distanceM, 0);
+  const time = doc.segments.reduce((a, s) => a + s.durationS, 0);
+  const modes = doc.segments.map((s) => MODES[s.mode].label.toLowerCase()).filter((m, i, all) => all.indexOf(m) === i);
+  return t.send.message(doc.title.trim(), formatDistance(total), formatDuration(time), modes.join(", "), doc.arrival?.note?.trim() ?? "");
 }
 
-export function SendActions({ url, title }: { url: string; title: string }) {
+export function whatsappHref(text: string, url: string) {
+  return `https://wa.me/?text=${encodeURIComponent(`${text}\n${url}`)}`;
+}
+
+export function SendActions({ url, doc }: { url: string; doc: RouteDoc }) {
   const [copied, setCopied] = useState(false);
   useEffect(() => {
     if (!copied) return;
@@ -41,7 +49,7 @@ export function SendActions({ url, title }: { url: string; title: string }) {
 
   return (
     <div className="grid grid-cols-2 gap-2">
-      <a className="btn btn-primary btn-lg min-w-0 px-3" href={whatsappHref(title, url)} target="_blank" rel="noopener noreferrer">
+      <a className="btn btn-primary btn-lg min-w-0 px-3" href={whatsappHref(shareText(doc), url)} target="_blank" rel="noopener noreferrer">
         <WhatsappLogoIcon size={22} weight="bold" aria-hidden />
         <span className="truncate">{t.whatsapp}</span>
       </a>
@@ -78,7 +86,7 @@ export default function SendStage(p: Props) {
 
   async function share() {
     try {
-      await navigator.share({ title: p.doc.title, text: p.doc.title, url: p.url });
+      await navigator.share({ title: p.doc.title, text: shareText(p.doc), url: p.url });
     } catch {
       return;
     }
@@ -86,7 +94,7 @@ export default function SendStage(p: Props) {
 
   return (
     <div className="flex flex-col gap-5">
-      <figure className="overflow-hidden rounded-[18px] border border-line bg-surface-2" aria-label={t.send.summaryLabel}>
+      <figure className="overflow-hidden rounded-[1.125rem] border border-line bg-surface-2" aria-label={t.send.summaryLabel}>
         <div className="relative aspect-[16/10] w-full">
           {p.snapshot ? (
             <div className="absolute inset-0 bg-cover bg-center" style={{ backgroundImage: `url(${p.snapshot})` }} />
@@ -98,14 +106,14 @@ export default function SendStage(p: Props) {
         </div>
         <figcaption className="flex items-center gap-3 border-t border-line bg-surface px-3 py-2.5">
           <p className="flex min-w-0 flex-1 items-baseline gap-2">
-            <span className="num text-[20px] font-bold leading-none text-ink">{formatDistance(total)}</span>
+            <span className="num text-[1.25rem] font-bold leading-none text-ink">{formatDistance(total)}</span>
             <span className="num truncate text-sm text-ink-2">about {formatDuration(time)}</span>
           </p>
           <span className="flex shrink-0 gap-1" aria-hidden>
             {modes.map((m) => {
               const I = MODE_ICON[m];
               return (
-                <span key={m} className="grid size-8 place-items-center rounded-[10px] bg-surface-2 text-ink">
+                <span key={m} className="grid size-8 place-items-center rounded-[0.625rem] bg-surface-2 text-ink">
                   <I size={18} weight="bold" />
                 </span>
               );
@@ -120,7 +128,7 @@ export default function SendStage(p: Props) {
         </label>
         <input
           id="send-title"
-          className="field text-[18px] font-bold"
+          className="field text-[1.125rem] font-bold"
           value={p.title}
           placeholder={p.titlePlaceholder}
           onChange={(e) => p.onTitle(e.target.value)}
@@ -171,12 +179,12 @@ export default function SendStage(p: Props) {
         </div>
       </fieldset>
 
-      <section className="flex items-center gap-3 rounded-[18px] border border-line p-3">
-        <span className="grid size-11 shrink-0 place-items-center rounded-[14px] bg-surface-2 text-ink">
+      <section className="flex items-center gap-3 rounded-[1.125rem] border border-line p-3">
+        <span className="grid size-11 shrink-0 place-items-center rounded-[0.875rem] bg-surface-2 text-ink">
           <PaperPlaneTiltIcon size={22} weight="bold" aria-hidden />
         </span>
         <div className="min-w-0 flex-1">
-          <h3 className="text-[15px] font-bold leading-tight text-ink">{t.send.nextTrip}</h3>
+          <h3 className="text-[0.9375rem] font-bold leading-tight text-ink">{t.send.nextTrip}</h3>
           <p className="text-sm leading-snug text-ink-2 text-pretty">{t.send.nextTripBody}</p>
         </div>
         <button type="button" className="btn shrink-0 px-3" onClick={p.onAsk}>

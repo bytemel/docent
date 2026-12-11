@@ -184,7 +184,7 @@ export default function LivePanel({ loc, arrivalNote, sinkRef, onGuide }: Props)
           {shareLiveLabel(PLAYER.theSender)}
         </button>
       ) : null}
-      <div role="status" aria-live="polite" className="flex flex-col gap-1 rounded-[18px] border-[1.5px] border-line p-3 text-sm text-ink-2 empty:hidden">
+      <div role="status" aria-live="polite" className="flex flex-col gap-1 rounded-[1.125rem] border-[1.5px] border-line p-3 text-sm text-ink-2 empty:hidden">
         {message ? <p>{message}</p> : null}
         {loc.state === "on" && loc.arrived ? (
           <p className="font-semibold text-ink">
@@ -196,7 +196,7 @@ export default function LivePanel({ loc, arrivalNote, sinkRef, onGuide }: Props)
         {far && loc.offRouteM !== null ? <p className="font-medium text-ink">{offRouteLabel(formatDistance(loc.offRouteM))}</p> : null}
         {loc.guide === "loading" ? <p>{PLAYER.guideLoading}</p> : null}
         {loc.guide === "failed" ? <p>{PLAYER.guideFailed}</p> : null}
-        {tracking ? <p className="text-xs">{PLAYER.keepOpen}</p> : null}
+        {tracking ? <p className="text-[0.8125rem]">{PLAYER.keepOpen}</p> : null}
         {shareError ? <p>{PLAYER.liveFailed}</p> : null}
       </div>
       {far && loc.guide !== "shown" && loc.guide !== "loading" ? (
@@ -205,9 +205,9 @@ export default function LivePanel({ loc, arrivalNote, sinkRef, onGuide }: Props)
         </button>
       ) : null}
       {share ? (
-        <div className="flex flex-col gap-2 rounded-[18px] bg-surface-2 p-3">
+        <div className="flex flex-col gap-2 rounded-[1.125rem] bg-surface-2 p-3">
           <p className="text-sm font-medium text-ink">{LIVE_TEXT[share.status]}</p>
-          <p className="text-xs text-ink-2">{PLAYER.liveLinkNote}</p>
+          <p className="text-[0.8125rem] text-ink-2">{PLAYER.liveLinkNote}</p>
           <div className="flex flex-wrap gap-2">
             <button type="button" className="chip min-h-11" onClick={() => void copy()}>
               <Copy size={16} weight="bold" aria-hidden="true" />

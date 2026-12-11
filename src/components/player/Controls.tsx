@@ -26,14 +26,14 @@ export function Segmented<T extends string | number>({
   className?: string;
 }) {
   return (
-    <div role="group" aria-label={label} className={`flex rounded-[14px] border-[1.5px] border-line bg-surface p-[3px] ${className}`}>
+    <div role="group" aria-label={label} className={`flex rounded-[0.875rem] border-[1.5px] border-line bg-surface p-[0.1875rem] ${className}`}>
       {options.map((o) => (
         <button
           key={o.id}
           type="button"
           aria-pressed={value === o.id}
           onClick={() => onChange(o.id)}
-          className="min-h-11 min-w-11 flex-1 rounded-[11px] px-3 text-sm font-bold text-ink-2 transition-colors aria-pressed:bg-sign aria-pressed:text-sign-ink"
+          className="min-h-11 min-w-11 flex-1 rounded-[0.6875rem] px-3 text-sm font-bold text-ink-2 transition-colors aria-pressed:bg-sign aria-pressed:text-sign-ink"
         >
           {o.label}
         </button>
@@ -107,7 +107,7 @@ export default function Controls({
             onPointerUp={() => onDrag(false)}
             onPointerCancel={() => onDrag(false)}
           />
-          <span ref={timeRef} className="num -mt-1 text-xs text-ink-3">
+          <span ref={timeRef} className="num -mt-1 text-[0.8125rem] text-ink-3">
             {`${timeLabel(0)} / ${timeLabel(totalS)}`}
           </span>
         </div>
@@ -134,9 +134,9 @@ export default function Controls({
           options={SPEEDS.map((v) => ({ id: v, label: `${v}x` }))}
           value={speed}
           onChange={onSpeed}
-          className="min-w-[132px] flex-[3]"
+          className="min-w-[8.25rem] flex-[3]"
         />
-        <Segmented label={PLAYER.mapView} options={TIERS} value={tier} onChange={onTier} className="min-w-[176px] flex-[4]" />
+        <Segmented label={PLAYER.mapView} options={TIERS} value={tier} onChange={onTier} className="min-w-[11rem] flex-[4]" />
       </div>
     </div>
   );

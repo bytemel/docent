@@ -27,7 +27,7 @@ function Row({ badge, last, children }: { badge: ReactNode; last?: boolean; chil
     <li className="relative flex gap-3">
       <div className="flex w-8 shrink-0 flex-col items-center pt-7">
         {badge}
-        {!last ? <span aria-hidden className="mt-1 w-[3px] flex-1 rounded-[2px] bg-line" /> : null}
+        {!last ? <span aria-hidden className="mt-1 w-[0.1875rem] flex-1 rounded-[0.125rem] bg-line" /> : null}
       </div>
       <div className="min-w-0 flex-1 pb-4">{children}</div>
     </li>
@@ -80,13 +80,13 @@ function LabelField({
 
 export function AskCard({ onAsk }: { onAsk(): void }) {
   return (
-    <div className="flex flex-col gap-3 rounded-[18px] border border-line bg-surface-2 p-3">
+    <div className="flex flex-col gap-3 rounded-[1.125rem] border border-line bg-surface-2 p-3">
       <div className="flex items-center gap-3">
-        <span className="grid size-11 shrink-0 place-items-center rounded-[14px] bg-accent text-accent-ink">
+        <span className="grid size-11 shrink-0 place-items-center rounded-[0.875rem] bg-accent text-accent-ink">
           <PaperPlaneTiltIcon size={22} weight="bold" aria-hidden />
         </span>
         <div className="min-w-0 flex-1">
-          <p className="text-[15px] font-bold leading-tight text-ink">{t.askCardTitle}</p>
+          <p className="text-[0.9375rem] font-bold leading-tight text-ink">{t.askCardTitle}</p>
           <p className="text-sm leading-snug text-ink-2 text-pretty">{t.askTheirLocationHint}</p>
         </div>
       </div>
@@ -151,7 +151,7 @@ export function WhereSetup({ pending, naming, getCenter, onPick, onPreview, onRe
           ) : (
             <div className="flex flex-col gap-1.5 pt-0.5">
               <p className="text-sm font-semibold text-ink-3 text-pretty">{t.endHeading}</p>
-              <p className="flex min-h-12 items-center rounded-[14px] border-[1.5px] border-dashed border-line px-3.5 text-ink-3 text-pretty">
+              <p className="flex min-h-12 items-center rounded-[0.875rem] border-[1.5px] border-dashed border-line px-3.5 text-ink-3 text-pretty">
                 {t.endLabel}
               </p>
             </div>

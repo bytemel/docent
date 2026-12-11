@@ -12,6 +12,22 @@ export const site = {
   mainNav: "Main",
   footerNav: "Site",
   toolsNav: "Tools",
+  moreTools: "More free tools",
+  moreToolsList: [
+    { href: "https://site-launch-check.vercel.app/", label: "Site Launch Check" },
+    { href: "https://apply-desk-omega.vercel.app/", label: "Apply Desk" },
+    { href: "https://ask-the-room.vercel.app/", label: "Ask the Room" },
+    { href: "https://mentor-hours.vercel.app/", label: "Mentor Hours" },
+    { href: "https://campaign-links-theta.vercel.app/", label: "Campaign Links" },
+    { href: "https://event-feedback-ten.vercel.app/", label: "Event Feedback" },
+    { href: "https://bytemel.github.io/event-checkin/", label: "Event Check-in" },
+    { href: "https://bytemel.github.io/judging-desk/", label: "Judging Desk" },
+    { href: "https://bytemel.github.io/cohort-pulse/", label: "Cohort Pulse" },
+    { href: "https://mpesa-match.vercel.app/", label: "M-Pesa Match" },
+    { href: "https://paystack-mpesa-kit.vercel.app/", label: "Paystack M-Pesa Kit" },
+    { href: "https://bytemel.github.io/sms-kit-kenya/", label: "SMS Kit Kenya" },
+    { href: "https://chromewebstore.google.com/detail/tafsiri-live-meeting-tran/jabmecmcfkdnnkkiehnfokifbbfbbkbd", label: "Tafsiri" },
+  ],
   footerTagline: "Directions that talk you to the gate. Made in Nairobi for walking, running and riding.",
 };
 

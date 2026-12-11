@@ -79,7 +79,7 @@ const VISUAL: Record<MarkerKind, string> = {
   stop: "size-5 rounded-full border-[5px] border-ink bg-surface shadow-float",
   via: "size-4 rounded-full border-2 border-ink bg-white shadow-float",
   draft: "size-5 rounded-full border-[3px] border-surface bg-accent shadow-float",
-  tag: "pointer-events-none whitespace-nowrap rounded-[10px] border border-line bg-surface px-2 py-1.5 text-[12px] font-bold leading-none text-ink shadow-float",
+  tag: "pointer-events-none whitespace-nowrap rounded-[0.625rem] border border-line bg-surface px-2 py-1.5 text-[0.8125rem] font-bold leading-none text-ink shadow-float",
 };
 
 export class MapController {

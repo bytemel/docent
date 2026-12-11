@@ -10,10 +10,10 @@ export default function Plates({ ask = true, size = "lg" }: { ask?: boolean; siz
       <div className="grid gap-3 sm:grid-cols-2">
         <Link
           href={landing.go.href}
-          className={`group grid ${tall} grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-4 rounded-[18px] bg-accent p-4 text-accent-ink sm:flex sm:flex-col sm:items-stretch sm:justify-between shadow-float transition-transform active:scale-[0.99] focus-visible:outline-[var(--ink)] sm:p-6`}
+          className={`group grid ${tall} grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-4 rounded-[1.125rem] bg-accent p-4 text-accent-ink sm:flex sm:flex-col sm:items-stretch sm:justify-between shadow-float transition-transform active:scale-[0.99] focus-visible:outline-[var(--ink)] sm:p-6`}
         >
           <span className="contents sm:flex sm:items-start sm:justify-between">
-            <span className="order-1 grid size-14 place-items-center rounded-[14px] bg-accent-ink text-accent sm:order-none">
+            <span className="order-1 grid size-14 place-items-center rounded-[0.875rem] bg-accent-ink text-accent sm:order-none">
               <NavigationArrow size={30} weight="fill" aria-hidden />
             </span>
             <ArrowRight size={28} weight="bold" className="order-3 transition-transform group-hover:translate-x-1 sm:order-none" aria-hidden />
@@ -28,7 +28,7 @@ export default function Plates({ ask = true, size = "lg" }: { ask?: boolean; siz
           className={`sign group grid ${tall} grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-4 p-4 shadow-float sm:flex sm:flex-col sm:items-stretch sm:justify-between transition-transform active:scale-[0.99] sm:p-6`}
         >
           <span className="contents sm:flex sm:items-start sm:justify-between">
-            <span className="order-1 grid size-14 place-items-center rounded-[14px] bg-sign-ink text-sign sm:order-none">
+            <span className="order-1 grid size-14 place-items-center rounded-[0.875rem] bg-sign-ink text-sign sm:order-none">
               <ShareFat size={28} weight="fill" aria-hidden />
             </span>
             <ArrowRight size={28} weight="bold" className="order-3 transition-transform group-hover:translate-x-1 sm:order-none" aria-hidden />
@@ -42,9 +42,9 @@ export default function Plates({ ask = true, size = "lg" }: { ask?: boolean; siz
       {ask ? (
         <Link
           href={landing.ask.href}
-          className="group flex min-h-16 items-center gap-4 rounded-[18px] border-[1.5px] border-line bg-surface px-4 py-3 sm:px-5"
+          className="group flex min-h-16 items-center gap-4 rounded-[1.125rem] border-[1.5px] border-line bg-surface px-4 py-3 sm:px-5"
         >
-          <span className="grid size-10 shrink-0 place-items-center rounded-[12px] bg-surface-2 text-ink">
+          <span className="grid size-10 shrink-0 place-items-center rounded-[0.75rem] bg-surface-2 text-ink">
             <Crosshair size={22} weight="bold" aria-hidden />
           </span>
           <span className="min-w-0 flex-1">

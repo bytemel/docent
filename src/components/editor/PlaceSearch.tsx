@@ -209,7 +209,7 @@ export default function PlaceSearch({ heading, label, getCenter, onPick, onPrevi
         {status === "error" && message ? <span className="text-danger">{message}</span> : null}
       </div>
       {results.length > 0 && status !== "idle" ? (
-        <ul id={`${id}-list`} className="flex flex-col overflow-hidden rounded-[14px] border-[1.5px] border-line">
+        <ul id={`${id}-list`} className="flex flex-col overflow-hidden rounded-[0.875rem] border-[1.5px] border-line">
           {results.map((r, i) => (
             <li key={`${r.lng},${r.lat},${i}`} className="border-line [&+&]:border-t">
               <button

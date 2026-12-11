@@ -372,7 +372,7 @@ export default function Player({ doc, variant = "page", autoplay, onClose }: Pla
     ) : null;
   const stepsBlock = (
     <div className="flex flex-col gap-3">
-      <h2 className="text-[17px] font-extrabold tracking-[-0.01em] text-ink">{PLAYER.stepsHeading}</h2>
+      <h2 className="text-[1.0625rem] font-extrabold tracking-[-0.01em] text-ink">{PLAYER.stepsHeading}</h2>
       <StepList steps={steps} current={intro && !live ? -1 : shownStep} glyphs={glyphs} legs={legs} onPick={onPick} />
     </div>
   );
@@ -450,7 +450,7 @@ export default function Player({ doc, variant = "page", autoplay, onClose }: Pla
 
       <section
         aria-label={intro ? PLAYER.overview : PLAYER.currentStep}
-        className="relative z-10 -mt-5 flex max-h-[66dvh] min-h-0 flex-col rounded-t-[18px] border-t border-line bg-surface shadow-float lg:mt-0 lg:max-h-none lg:w-[400px] lg:shrink-0 lg:rounded-none lg:border-r lg:border-t-0 lg:shadow-none"
+        className="relative z-10 -mt-5 flex max-h-[66dvh] min-h-0 flex-col rounded-t-[1.125rem] border-t border-line bg-surface shadow-float lg:mt-0 lg:max-h-none lg:w-[25rem] lg:shrink-0 lg:rounded-none lg:border-r lg:border-t-0 lg:shadow-none"
       >
         <div
           data-scroll
@@ -474,7 +474,7 @@ export default function Player({ doc, variant = "page", autoplay, onClose }: Pla
                   <Play size={20} weight="fill" aria-hidden="true" />
                   {PLAYER.watchRoute}
                 </button>
-                <p className="text-[13px] text-ink-2 text-pretty">{PLAYER.watchHint}</p>
+                <p className="text-[0.8125rem] text-ink-2 text-pretty">{PLAYER.watchHint}</p>
               </div>
               {livePanel}
               {stepsBlock}
@@ -485,7 +485,7 @@ export default function Player({ doc, variant = "page", autoplay, onClose }: Pla
                 <Summary doc={doc} heading={variant === "page"} compact />
               </div>
               {ended ? (
-                <div className="rounded-[18px] border-[1.5px] border-line p-4 lg:hidden">
+                <div className="rounded-[1.125rem] border-[1.5px] border-line p-4 lg:hidden">
                   <EndCard flat doc={doc} directionsHref={links.go} copyHref={links.copy} onReplay={() => engRef.current?.play()} />
                 </div>
               ) : null}
@@ -539,7 +539,7 @@ export default function Player({ doc, variant = "page", autoplay, onClose }: Pla
                 {sheetOpen ? PLAYER.hideSteps : PLAYER.allSteps}
               </button>
               <div className={sheetOpen ? "block" : "hidden lg:block"}>{stepsBlock}</div>
-              <p className="hidden text-xs text-ink-2 lg:block">{PLAYER.keyboardHint}</p>
+              <p className="hidden text-[0.8125rem] text-ink-2 lg:block">{PLAYER.keyboardHint}</p>
             </>
           )}
         </div>

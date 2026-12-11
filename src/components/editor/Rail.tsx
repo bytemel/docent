@@ -29,14 +29,14 @@ export default function Rail({ stage, reachable, onGo }: Props) {
               >
                 <span
                   aria-hidden
-                  className={`h-1 w-full rounded-[2px] ${here || done ? "bg-accent" : "bg-line"} ${here ? "" : done ? "opacity-70" : ""}`}
+                  className={`h-1 w-full rounded-[0.125rem] ${here || done ? "bg-accent" : "bg-line"} ${here ? "" : done ? "opacity-70" : ""}`}
                 />
                 <span
-                  className={`truncate text-[12px] leading-none min-[360px]:text-[13px] ${
+                  className={`truncate text-[0.8125rem] leading-none ${
                     here ? "font-bold text-ink" : done ? "font-semibold text-ink-2 group-enabled:underline-offset-2 group-enabled:group-hover:underline" : "font-semibold text-ink-3"
                   }`}
                 >
-                  <span className="num mr-1 text-xs max-[359px]:hidden lg:text-[11px]">{i + 1}</span>
+                  <span className="num mr-1 text-[0.8125rem] max-[359px]:hidden">{i + 1}</span>
                   {t.stages[s].rail}
                 </span>
               </button>

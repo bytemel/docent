@@ -42,7 +42,7 @@ export default function Home() {
     <div className="flex flex-1 flex-col">
       <SiteHeader />
       <main className="flex-1">
-        <section className="mx-auto grid w-full max-w-6xl gap-10 px-5 pb-16 pt-8 sm:px-8 lg:min-h-[min(calc(100svh-4rem),840px)] lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:items-center lg:gap-14 lg:pb-20">
+        <section className="mx-auto grid w-full max-w-6xl gap-10 px-5 pb-16 pt-8 sm:px-8 lg:min-h-[min(calc(100svh-4rem),52.5rem)] lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:items-center lg:gap-14 lg:pb-20">
           <div className="flex min-w-0 flex-col gap-7 lg:py-10">
             <div>
               <h1 className="text-[2.5rem] font-black leading-[1.02] tracking-[-0.025em] text-balance min-[400px]:text-[2.85rem] sm:text-[3.6rem] xl:text-[4.25rem]">
@@ -53,7 +53,7 @@ export default function Home() {
             <Plates />
             <SavedRoutes />
           </div>
-          <figure className="relative hidden h-[min(80svh,760px)] min-h-[560px] overflow-hidden rounded-[18px] border border-line bg-surface-2 shadow-float lg:block">
+          <figure className="relative hidden h-[min(80svh,47.5rem)] min-h-[35rem] overflow-hidden rounded-[1.125rem] border border-line bg-surface-2 shadow-float lg:block">
             <RouteSketch doc={EXAMPLE_DOC} width={640} height={760} stroke={6} className="absolute inset-0 h-full w-full p-10 opacity-40" />
             <div className="absolute inset-0" role="region" aria-label={landing.exampleFrameLabel}>
               <ResponsivePlayer when="wide" />
@@ -113,7 +113,7 @@ export default function Home() {
 
         <Section tone="surface">
           <div className="grid items-center gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-16">
-            <div className="relative h-[70svh] max-h-[620px] min-h-[440px] overflow-hidden rounded-[18px] border border-line bg-surface-2 lg:order-2 lg:h-[560px]">
+            <div className="relative h-[70svh] max-h-[38.75rem] min-h-[27.5rem] overflow-hidden rounded-[1.125rem] border border-line bg-surface-2 lg:order-2 lg:h-[35rem]">
               <RouteSketch doc={EXAMPLE_DOC} fromM={total - 1150} width={640} height={640} stroke={9} landmarks className="absolute inset-0 h-full w-full p-10" />
               <div className="absolute inset-0 lg:hidden" role="region" aria-label={landing.exampleFrameLabel}>
                 <ResponsivePlayer when="narrow" />

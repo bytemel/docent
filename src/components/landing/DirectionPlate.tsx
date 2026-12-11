@@ -9,9 +9,9 @@ export interface PlateStep {
 
 export default function DirectionPlate({ now, next, label }: { now: PlateStep; next: PlateStep[]; label: string }) {
   return (
-    <div className="overflow-hidden rounded-[18px] bg-surface text-ink shadow-float" role="group" aria-label={label}>
+    <div className="overflow-hidden rounded-[1.125rem] bg-surface text-ink shadow-float" role="group" aria-label={label}>
       <div className="flex gap-4 p-5 sm:gap-5 sm:p-6">
-        <span className="grid size-16 shrink-0 place-items-center rounded-[14px] bg-accent text-accent-ink sm:size-20">
+        <span className="grid size-16 shrink-0 place-items-center rounded-[0.875rem] bg-accent text-accent-ink sm:size-20">
           <now.Icon size={44} weight="bold" aria-hidden />
         </span>
         <div className="min-w-0 flex-1">

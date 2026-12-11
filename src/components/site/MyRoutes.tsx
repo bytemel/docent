@@ -95,7 +95,7 @@ function SavedCard({ r, onStatus }: { r: SavedRoute; onStatus: (msg: string) => 
     }
   };
   return (
-    <li className="rounded-[18px] border-[1.5px] border-line bg-surface p-4 sm:p-5">
+    <li className="rounded-[1.125rem] border-[1.5px] border-line bg-surface p-4 sm:p-5">
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0">
           <h3 className="text-lg font-extrabold leading-snug text-pretty">{title}</h3>
@@ -156,7 +156,7 @@ export default function MyRoutes() {
 
   if (!hydrated) {
     return (
-      <p className="rounded-[18px] border-[1.5px] border-line bg-surface p-6 text-ink-3" role="status">
+      <p className="rounded-[1.125rem] border-[1.5px] border-line bg-surface p-6 text-ink-3" role="status">
         {t.loading}
       </p>
     );
@@ -204,7 +204,7 @@ export default function MyRoutes() {
         {status}
       </p>
       {status ? (
-        <p className="fixed inset-x-4 bottom-4 z-50 mx-auto max-w-sm rounded-[14px] bg-sign px-4 py-3 text-center font-bold text-sign-ink shadow-float" aria-hidden>
+        <p className="fixed inset-x-4 bottom-4 z-50 mx-auto max-w-sm rounded-[0.875rem] bg-sign px-4 py-3 text-center font-bold text-sign-ink shadow-float" aria-hidden>
           {status}
         </p>
       ) : null}

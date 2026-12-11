@@ -19,6 +19,7 @@ import {
 } from "@/lib/nav";
 import type { LngLat, RouteDoc } from "@/lib/types";
 import { haptic, isNativeApp, keepAwake, watchLocation } from "@/lib/native";
+import { remPx } from "@/lib/map";
 import { getVoice } from "@/lib/voice";
 import { NAV, SAY } from "@/strings/nav";
 import type { Follow, NavMap } from "./navMap";
@@ -95,7 +96,7 @@ export default function NavScreen({ trip, activity, dest, doc, firstFix, map, se
 
   useEffect(() => {
     setPadding(() => {
-      if (window.innerWidth >= 768) return { top: 48, bottom: 48, left: 448, right: 48 };
+      if (window.innerWidth >= 768) return { top: 48, bottom: 48, left: remPx(448), right: 48 };
       const top = (plateRef.current?.getBoundingClientRect().bottom ?? 140) + 12;
       const bottom = (barRef.current?.offsetHeight ?? 140) + 12;
       return { top, bottom, left: 24, right: 24 };
@@ -330,7 +331,7 @@ export default function NavScreen({ trip, activity, dest, doc, firstFix, map, se
       {!arrived ? (
         <div
           ref={plateRef}
-          className="absolute inset-x-3 top-[max(0.75rem,env(safe-area-inset-top))] z-10 md:inset-x-auto md:left-4 md:w-[400px]"
+          className="absolute inset-x-3 top-[max(0.75rem,env(safe-area-inset-top))] z-10 md:inset-x-auto md:left-4 md:w-[25rem]"
         >
           <Sign
             arrow={cur.arrow}
@@ -345,13 +346,13 @@ export default function NavScreen({ trip, activity, dest, doc, firstFix, map, se
       <section
         ref={barRef}
         aria-label={NAV.pageTitle}
-        className="panel absolute inset-x-0 bottom-0 z-10 rounded-b-none p-4 pb-[max(1rem,env(safe-area-inset-bottom))] md:inset-x-auto md:bottom-4 md:left-4 md:w-[400px] md:rounded-b-[18px]"
+        className="panel absolute inset-x-0 bottom-0 z-10 rounded-b-none p-4 pb-[max(1rem,env(safe-area-inset-bottom))] md:inset-x-auto md:bottom-4 md:left-4 md:w-[25rem] md:rounded-b-[1.125rem]"
       >
         {follow === "off" && !arrived ? (
           <button
             type="button"
             onClick={recentre}
-            className="btn btn-sign btn-lg absolute -top-[104px] right-3 shadow-float md:right-0"
+            className="btn btn-sign btn-lg absolute -top-[6.5rem] right-3 shadow-float md:right-0"
           >
             <Crosshair size={20} weight="bold" aria-hidden />
             {NAV.recentre}
@@ -360,17 +361,17 @@ export default function NavScreen({ trip, activity, dest, doc, firstFix, map, se
         {arrived ? (
           <div>
             <div className="flex items-center gap-4">
-              <span className="flex size-16 shrink-0 items-center justify-center rounded-[14px] bg-accent text-accent-ink">
+              <span className="flex size-16 shrink-0 items-center justify-center rounded-[0.875rem] bg-accent text-accent-ink">
                 <FlagCheckered size={40} weight="bold" aria-hidden />
               </span>
               <div>
-                <h2 className="text-[28px] leading-none font-extrabold tracking-[-0.02em]">{NAV.arrivedTitle}</h2>
-                <p className="mt-2 text-[17px] font-medium text-ink-2">
+                <h2 className="text-[1.75rem] leading-none font-extrabold tracking-[-0.02em]">{NAV.arrivedTitle}</h2>
+                <p className="mt-2 text-[1.0625rem] font-medium text-ink-2">
                   {NAV.arrivedBody(formatDistance(view.doneM), formatDuration(elapsedS))}
                 </p>
               </div>
             </div>
-            {doc?.arrival.note ? <p className="mt-4 text-[17px] leading-snug font-medium text-pretty">{doc.arrival.note}</p> : null}
+            {doc?.arrival.note ? <p className="mt-4 text-[1.0625rem] leading-snug font-medium text-pretty">{doc.arrival.note}</p> : null}
             <button type="button" className="btn btn-primary btn-lg mt-5 w-full" onClick={end}>
               {NAV.done}
             </button>
@@ -380,10 +381,10 @@ export default function NavScreen({ trip, activity, dest, doc, firstFix, map, se
             <dl className="flex justify-between gap-1 min-[360px]:gap-2">
               {stats.map((x) => (
                 <div key={x.k} className="whitespace-nowrap">
-                  <dt className="text-[13px] font-semibold text-ink-3">{x.k}</dt>
-                  <dd className="num text-[18px] leading-tight font-bold min-[360px]:text-[20px]">
+                  <dt className="text-[0.8125rem] font-semibold text-ink-3">{x.k}</dt>
+                  <dd className="num text-[1.125rem] leading-tight font-bold min-[360px]:text-[1.25rem]">
                     {x.v}
-                    {x.u ? <span className="ml-0.5 text-[13px] font-semibold text-ink-2">{x.u}</span> : null}
+                    {x.u ? <span className="ml-0.5 text-[0.8125rem] font-semibold text-ink-2">{x.u}</span> : null}
                   </dd>
                 </div>
               ))}

@@ -41,7 +41,7 @@ function circle(center: LngLat, radiusM: number): number[][] {
 
 function pinEl(): HTMLElement {
   const el = document.createElement("span");
-  el.className = "block size-7 rounded-[9px] border-[4px] border-accent bg-sign shadow-float";
+  el.className = "block size-7 rounded-[0.5625rem] border-[4px] border-accent bg-sign shadow-float";
   el.setAttribute("aria-hidden", "true");
   return el;
 }
@@ -49,7 +49,7 @@ function pinEl(): HTMLElement {
 function tagEl(o: MapOption, onSelect: ((id: string) => void) | null): HTMLElement {
   const el = document.createElement("button");
   el.type = "button";
-  el.className = `min-h-11 min-w-11 rounded-[10px] border-[1.5px] px-2 py-1 text-left text-[13px] leading-tight font-bold shadow-float ${
+  el.className = `min-h-11 min-w-11 rounded-[0.625rem] border-[1.5px] px-2 py-1 text-left text-[0.8125rem] leading-tight font-bold shadow-float ${
     o.selected ? "border-sign bg-sign text-sign-ink" : "border-line bg-surface text-ink"
   }`;
   el.setAttribute("aria-pressed", String(o.selected));

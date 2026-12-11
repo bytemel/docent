@@ -92,6 +92,10 @@ export const t = {
     askCta: "Ask where they are",
     summaryLabel: "Route summary",
     legs: (n: number) => (n === 1 ? "1 leg" : `${n} legs`),
+    message: (title: string, distance: string, time: string, modes: string, arrival: string) =>
+      [title, `${distance}, about ${time} (${modes}). Tap the link to watch the way, step by step.`, arrival ? `When you arrive: ${arrival}` : ""]
+        .filter(Boolean)
+        .join("\n"),
   },
   orDivider: "or",
   askTheirLocation: "Ask where they are",

@@ -134,17 +134,17 @@ export default function HereClient({ name, to }: { name: string; to: Waypoint | 
     <main className="mx-auto flex min-h-dvh w-full max-w-lg flex-col px-5 pb-[max(2rem,env(safe-area-inset-bottom))] pt-4">
       <Wordmark />
       <header className="mt-6 flex flex-col gap-3">
-        <h1 className="text-[34px] font-extrabold leading-[1.04] tracking-[-0.02em] text-ink text-balance sm:text-[44px]">
+        <h1 className="text-[2.125rem] font-extrabold leading-[1.04] tracking-[-0.02em] text-ink text-balance sm:text-[2.75rem]">
           {t.here.headline(name)}
         </h1>
-        <p className="max-w-[40ch] text-[16px] leading-snug text-ink-2 text-pretty">{t.here.lead(name)}</p>
+        <p className="max-w-[40ch] text-[1rem] leading-snug text-ink-2 text-pretty">{t.here.lead(name)}</p>
       </header>
       {to?.label ? (
         <p className="sign mt-5 flex items-center gap-3 p-3">
-          <span className="grid size-10 shrink-0 place-items-center rounded-[12px] bg-accent text-accent-ink">
+          <span className="grid size-10 shrink-0 place-items-center rounded-[0.75rem] bg-accent text-accent-ink">
             <FlagIcon size={22} weight="bold" aria-hidden />
           </span>
-          <span className="min-w-0 text-[16px] font-bold leading-tight">{t.here.goingTo(to.label)}</span>
+          <span className="min-w-0 text-[1rem] font-bold leading-tight">{t.here.goingTo(to.label)}</span>
         </p>
       ) : null}
 
@@ -152,7 +152,7 @@ export default function HereClient({ name, to }: { name: string; to: Waypoint | 
         <div className="mt-6 flex flex-col gap-3">
           <button
             type="button"
-            className="btn btn-primary btn-lg min-h-16 w-full text-[18px]"
+            className="btn btn-primary btn-lg min-h-16 w-full text-[1.125rem]"
             onClick={locate}
             disabled={status === "locating"}
             aria-busy={status === "locating"}
@@ -165,13 +165,13 @@ export default function HereClient({ name, to }: { name: string; to: Waypoint | 
             {t.here.privacy}
           </p>
           <section className="mt-6 border-t border-line pt-5" aria-labelledby="how-h">
-            <h2 id="how-h" className="text-[15px] font-bold text-ink">
+            <h2 id="how-h" className="text-[0.9375rem] font-bold text-ink">
               {t.here.howTitle}
             </h2>
             <ol className="mt-3 flex flex-col gap-2.5">
               {t.here.how.map((step, i) => (
-                <li key={step} className="flex items-center gap-3 text-[15px] font-semibold text-ink-2">
-                  <span className="num grid size-7 shrink-0 place-items-center rounded-[9px] bg-sign text-[13px] font-bold text-sign-ink">
+                <li key={step} className="flex items-center gap-3 text-[0.9375rem] font-semibold text-ink-2">
+                  <span className="num grid size-7 shrink-0 place-items-center rounded-[0.5625rem] bg-sign text-[0.8125rem] font-bold text-sign-ink">
                     {i + 1}
                   </span>
                   {step}
@@ -183,32 +183,32 @@ export default function HereClient({ name, to }: { name: string; to: Waypoint | 
       ) : null}
 
       {fallback ? (
-        <section role="alert" className="mt-6 flex flex-col gap-3 rounded-[18px] border border-line bg-surface p-4">
-          <h2 className="text-[20px] font-extrabold leading-tight text-ink">{t.here.deniedTitle}</h2>
+        <section role="alert" className="mt-6 flex flex-col gap-3 rounded-[1.125rem] border border-line bg-surface p-4">
+          <h2 className="text-[1.25rem] font-extrabold leading-tight text-ink">{t.here.deniedTitle}</h2>
           {status === "unsupported" ? (
-            <p className="text-[15px] text-ink-2 text-pretty">{t.here.unsupported}</p>
+            <p className="text-[0.9375rem] text-ink-2 text-pretty">{t.here.unsupported}</p>
           ) : (
             <>
-              <p className="text-[15px] text-ink-2 text-pretty">{t.here.denied}</p>
-              <ul className="flex flex-col gap-2 text-[14px] leading-snug text-ink-2">
-                <li className="rounded-[14px] bg-surface-2 p-3">{t.here.android}</li>
-                <li className="rounded-[14px] bg-surface-2 p-3">{t.here.iphone}</li>
+              <p className="text-[0.9375rem] text-ink-2 text-pretty">{t.here.denied}</p>
+              <ul className="flex flex-col gap-2 text-[0.875rem] leading-snug text-ink-2">
+                <li className="rounded-[0.875rem] bg-surface-2 p-3">{t.here.android}</li>
+                <li className="rounded-[0.875rem] bg-surface-2 p-3">{t.here.iphone}</li>
               </ul>
               <button type="button" className="btn btn-sign self-start" onClick={locate}>
                 {t.here.tryAgain}
               </button>
             </>
           )}
-          <p className="pt-1 text-[15px] font-semibold text-ink">{t.here.orSearch}</p>
+          <p className="pt-1 text-[0.9375rem] font-semibold text-ink">{t.here.orSearch}</p>
           <PlaceSearch label={t.here.searchLabel} getCenter={center} onPick={drop} showLocate={false} />
         </section>
       ) : null}
 
       {showMap ? (
-        <div className="relative mt-5 h-64 overflow-hidden rounded-[18px] border border-line bg-surface-2 shadow-float sm:h-80">
+        <div className="relative mt-5 h-64 overflow-hidden rounded-[1.125rem] border border-line bg-surface-2 shadow-float sm:h-80">
           <HereMap point={point} target={to} onTap={drop} />
           {point ? (
-            <p className="pointer-events-none absolute left-3 top-3 flex items-center gap-2 rounded-[12px] bg-surface/95 px-3 py-2 text-sm font-semibold text-ink shadow-float">
+            <p className="pointer-events-none absolute left-3 top-3 flex items-center gap-2 rounded-[0.75rem] bg-surface/95 px-3 py-2 text-sm font-semibold text-ink shadow-float">
               {point.acc !== undefined ? (
                 <>
                   <CrosshairIcon size={18} weight="bold" aria-hidden className="shrink-0" />
@@ -242,7 +242,7 @@ export default function HereClient({ name, to }: { name: string; to: Waypoint | 
           {located ? (
             <div className="flex flex-col gap-2">
               <a
-                className="btn btn-primary btn-lg min-h-16 w-full text-[18px]"
+                className="btn btn-primary btn-lg min-h-16 w-full text-[1.125rem]"
                 href={`https://wa.me/?text=${encodeURIComponent(text)}`}
                 target="_blank"
                 rel="noopener noreferrer"

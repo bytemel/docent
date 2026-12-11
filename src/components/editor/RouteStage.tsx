@@ -55,10 +55,10 @@ export function Totals({ segments, busy }: { segments: Segment[]; busy: boolean 
     <div className="flex items-center gap-3" aria-live="polite">
       <div className="min-w-0 flex-1">
         {busy ? (
-          <span className="block h-6 w-40 animate-pulse rounded-[6px] bg-surface-2" aria-label={t.routing} />
+          <span className="block h-6 w-40 animate-pulse rounded-[0.375rem] bg-surface-2" aria-label={t.routing} />
         ) : (
           <p className="flex items-baseline gap-2">
-            <span className="num text-[22px] font-bold leading-none text-ink">{formatDistance(total)}</span>
+            <span className="num text-[1.375rem] font-bold leading-none text-ink">{formatDistance(total)}</span>
             <span className="num text-sm text-ink-2">about {formatDuration(time)}</span>
           </p>
         )}
@@ -67,7 +67,7 @@ export function Totals({ segments, busy }: { segments: Segment[]; busy: boolean 
         {modes.map((m) => {
           const I = MODE_ICON[m];
           return (
-            <span key={m} className="grid size-8 place-items-center rounded-[10px] bg-surface-2 text-ink">
+            <span key={m} className="grid size-8 place-items-center rounded-[0.625rem] bg-surface-2 text-ink">
               <I size={18} weight="bold" />
             </span>
           );
@@ -128,7 +128,7 @@ function OptionRows({
   const stats = optionStats(seg, options.list, options.selectedId);
   return (
     <div className="border-t border-line px-3 pb-3 pt-2.5">
-      <p className="mb-2 text-xs font-semibold text-ink-3 text-pretty">{t.optionsLabel}</p>
+      <p className="mb-2 text-[0.8125rem] font-semibold text-ink-3 text-pretty">{t.optionsLabel}</p>
       <ul className="flex flex-col gap-1.5">
         {options.list.map((o) => {
           const on = o.id === options.selectedId;
@@ -139,7 +139,7 @@ function OptionRows({
                 aria-pressed={on}
                 aria-label={t.optionPick(formatDistance(stats[o.id].distanceM), formatDuration(stats[o.id].durationS))}
                 onClick={() => onPick(seg.id, o.id)}
-                className="flex min-h-12 w-full items-center gap-3 rounded-[12px] border-[1.5px] border-line px-3 text-left transition-colors hover:border-ink-3 aria-pressed:border-ink aria-pressed:bg-surface-2"
+                className="flex min-h-12 w-full items-center gap-3 rounded-[0.75rem] border-[1.5px] border-line px-3 text-left transition-colors hover:border-ink-3 aria-pressed:border-ink aria-pressed:bg-surface-2"
               >
                 <span
                   aria-hidden
@@ -147,11 +147,11 @@ function OptionRows({
                 >
                   {on ? <span className="size-2 rounded-full bg-bg" /> : null}
                 </span>
-                <span className="num text-[15px] font-bold text-ink">{formatDistance(stats[o.id].distanceM)}</span>
+                <span className="num text-[0.9375rem] font-bold text-ink">{formatDistance(stats[o.id].distanceM)}</span>
                 <span className="num text-sm text-ink-2">{formatDuration(stats[o.id].durationS)}</span>
                 <span className="ml-auto flex shrink-0 gap-1">
                   {o.labels.map((l) => (
-                    <span key={l} className="rounded-[8px] bg-accent px-1.5 py-1 text-xs font-bold lg:text-[11px] leading-none text-accent-ink">
+                    <span key={l} className="rounded-[0.5rem] bg-accent px-1.5 py-1 text-[0.8125rem] font-bold leading-none text-accent-ink">
                       {t.labels[l]}
                     </span>
                   ))}
@@ -168,7 +168,7 @@ function OptionRows({
 function ModeChip({ mode }: { mode: Mode }) {
   const I = MODE_ICON[mode];
   return (
-    <span aria-hidden className="grid size-10 shrink-0 place-items-center rounded-[12px] bg-surface-2 text-ink">
+    <span aria-hidden className="grid size-10 shrink-0 place-items-center rounded-[0.75rem] bg-surface-2 text-ink">
       <I size={22} weight="bold" />
     </span>
   );
@@ -191,7 +191,7 @@ function ToolRow({
         type="button"
         aria-pressed={pressed}
         onClick={onClick}
-        className="flex min-h-12 w-full items-center gap-3 px-3 text-left text-[15px] font-semibold text-ink hover:bg-surface-2 aria-pressed:bg-accent-soft"
+        className="flex min-h-12 w-full items-center gap-3 px-3 text-left text-[0.9375rem] font-semibold text-ink hover:bg-surface-2 aria-pressed:bg-accent-soft"
       >
         <I size={20} weight="bold" aria-hidden className="shrink-0 text-ink-2" />
         {label}
@@ -233,25 +233,25 @@ function LegCard({
   const toggle = (kind: "via" | "draw" | "split") =>
     onTool(active(kind) ? { kind: "none" } : { kind, segId: seg.id });
   return (
-    <article className="overflow-hidden rounded-[18px] border border-line bg-surface">
+    <article className="overflow-hidden rounded-[1.125rem] border border-line bg-surface">
       <header className="flex items-center gap-3 px-3 pb-2.5 pt-3">
         <ModeChip mode={seg.mode} />
         <div className="min-w-0 flex-1">
-          {count > 1 ? <p className="text-xs font-semibold text-ink-3 text-pretty">{t.legHeading(n)}</p> : null}
-          <h3 className="text-[17px] font-bold leading-tight text-ink break-words">
+          {count > 1 ? <p className="text-[0.8125rem] font-semibold text-ink-3 text-pretty">{t.legHeading(n)}</p> : null}
+          <h3 className="text-[1.0625rem] font-bold leading-tight text-ink break-words">
             {fromName} <span className="font-semibold text-ink-3">to</span> {toName}
           </h3>
         </div>
         <div className="shrink-0 text-right" aria-live="polite">
           {status === "loading" ? (
             <span className="flex flex-col items-end gap-1.5" aria-label={t.routing}>
-              <span className="h-4 w-14 animate-pulse rounded-[6px] bg-surface-2" />
-              <span className="h-3 w-20 animate-pulse rounded-[6px] bg-surface-2" />
+              <span className="h-4 w-14 animate-pulse rounded-[0.375rem] bg-surface-2" />
+              <span className="h-3 w-20 animate-pulse rounded-[0.375rem] bg-surface-2" />
             </span>
           ) : status === "ok" && count > 1 ? (
             <>
-              <p className="num text-[17px] font-bold leading-tight text-ink">{formatDistance(seg.distanceM)}</p>
-              <p className="num text-xs text-ink-3 text-pretty">{formatDuration(seg.durationS)}</p>
+              <p className="num text-[1.0625rem] font-bold leading-tight text-ink">{formatDistance(seg.distanceM)}</p>
+              <p className="num text-[0.8125rem] text-ink-3 text-pretty">{formatDuration(seg.durationS)}</p>
             </>
           ) : null}
         </div>
@@ -266,10 +266,10 @@ function LegCard({
               type="button"
               aria-pressed={on}
               onClick={() => onMode(seg.id, m)}
-              className="relative flex min-h-[64px] min-w-0 flex-col items-center justify-center gap-1 overflow-hidden rounded-[12px] border-[1.5px] border-line bg-surface px-0.5 text-ink-2 transition-colors hover:border-ink-3 aria-pressed:border-sign aria-pressed:bg-sign aria-pressed:text-sign-ink"
+              className="relative flex min-h-[4rem] min-w-0 flex-col items-center justify-center gap-1 overflow-hidden rounded-[0.75rem] border-[1.5px] border-line bg-surface px-0.5 text-ink-2 transition-colors hover:border-ink-3 aria-pressed:border-sign aria-pressed:bg-sign aria-pressed:text-sign-ink"
             >
               <I size={24} weight={on ? "fill" : "bold"} aria-hidden />
-              <span className="max-w-full truncate text-[11.5px] font-bold leading-none">{MODES[m].label}</span>
+              <span className="max-w-full truncate text-[0.8125rem] font-bold leading-none">{MODES[m].label}</span>
               {on ? (
                 <span aria-hidden className="absolute bottom-1.5 size-1.5 rounded-full" style={{ background: MODES[m].color }} />
               ) : null}
@@ -278,7 +278,7 @@ function LegCard({
         })}
       </div>
       {status === "error" ? (
-        <div role="alert" className="mx-3 mb-3 flex flex-col items-start gap-2 rounded-[14px] bg-surface-2 p-3 text-sm text-danger">
+        <div role="alert" className="mx-3 mb-3 flex flex-col items-start gap-2 rounded-[0.875rem] bg-surface-2 p-3 text-sm text-danger">
           <span className="flex items-start gap-1.5">
             <WarningIcon size={18} weight="bold" aria-hidden className="mt-0.5 shrink-0" />
             {t.routeError}

@@ -58,13 +58,13 @@ export default function SiteHeader() {
               onClick={() => setOpen((v) => !v)}
             >
               <span
-                className={`absolute left-1/2 top-1/2 h-[2.5px] w-5 -translate-x-1/2 rounded-full bg-ink transition-transform duration-200 motion-reduce:transition-none ${open ? "-translate-y-1/2 rotate-45" : "-translate-y-[7.25px]"}`}
+                className={`absolute left-1/2 top-1/2 h-[0.15625rem] w-5 -translate-x-1/2 rounded-full bg-ink transition-transform duration-200 motion-reduce:transition-none ${open ? "-translate-y-1/2 rotate-45" : "-translate-y-[0.453125rem]"}`}
               />
               <span
-                className={`absolute left-1/2 top-1/2 h-[2.5px] w-5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-ink transition-opacity duration-200 motion-reduce:transition-none ${open ? "opacity-0" : ""}`}
+                className={`absolute left-1/2 top-1/2 h-[0.15625rem] w-5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-ink transition-opacity duration-200 motion-reduce:transition-none ${open ? "opacity-0" : ""}`}
               />
               <span
-                className={`absolute left-1/2 top-1/2 h-[2.5px] w-5 -translate-x-1/2 rounded-full bg-ink transition-transform duration-200 motion-reduce:transition-none ${open ? "-translate-y-1/2 -rotate-45" : "translate-y-[4.75px]"}`}
+                className={`absolute left-1/2 top-1/2 h-[0.15625rem] w-5 -translate-x-1/2 rounded-full bg-ink transition-transform duration-200 motion-reduce:transition-none ${open ? "-translate-y-1/2 -rotate-45" : "translate-y-[0.296875rem]"}`}
               />
             </button>
           </div>

@@ -15,7 +15,7 @@ import {
 import PlaceSearch from "@/components/editor/PlaceSearch";
 import VoiceToggle from "@/components/ui/VoiceToggle";
 import { formatDistance, formatDuration, routeCoords } from "@/lib/geo";
-import { prefersDark } from "@/lib/map";
+import { prefersDark, remPx } from "@/lib/map";
 import { MODES } from "@/lib/modes";
 import {
   ACTIVITIES,
@@ -139,7 +139,7 @@ export default function GoApp({ to, doc, badDoc }: GoAppProps) {
   const planPad = useCallback((): Pad => {
     const w = window.innerWidth;
     const h = panelEl.current?.offsetHeight ?? 0;
-    if (w >= 768) return { top: 48, bottom: 48, left: 448, right: 48 };
+    if (w >= 768) return { top: 48, bottom: 48, left: remPx(448), right: 48 };
     return { top: 32, bottom: Math.min(h, window.innerHeight * 0.62) + 24, left: 32, right: 32 };
   }, []);
 
@@ -279,7 +279,7 @@ export default function GoApp({ to, doc, badDoc }: GoAppProps) {
         <section
           ref={panelEl}
           aria-label={NAV.pageTitle}
-          className="panel absolute inset-x-0 bottom-0 z-10 flex max-h-[62dvh] flex-col overflow-hidden rounded-b-none md:inset-x-auto md:top-4 md:bottom-auto md:left-4 md:max-h-[calc(100dvh-2rem)] md:w-[400px] md:rounded-b-[18px]"
+          className="panel absolute inset-x-0 bottom-0 z-10 flex max-h-[62dvh] flex-col overflow-hidden rounded-b-none md:inset-x-auto md:top-4 md:bottom-auto md:left-4 md:max-h-[calc(100dvh-2rem)] md:w-[25rem] md:rounded-b-[1.125rem]"
         >
           <div className="min-h-0 flex-1 overflow-y-auto px-5 pt-5 pb-4">
             <div className="flex items-center justify-between gap-3">
@@ -290,28 +290,28 @@ export default function GoApp({ to, doc, badDoc }: GoAppProps) {
             </div>
             {doc ? (
               <div className="mt-4">
-                <h1 className="text-[28px] leading-[1.05] font-extrabold tracking-[-0.02em] text-balance">
+                <h1 className="text-[1.75rem] leading-[1.05] font-extrabold tracking-[-0.02em] text-balance">
                   {doc.title.trim() || NAV.sharedRoute}
                 </h1>
-                <p className="mt-2 text-[15px] text-pretty text-ink-2">
+                <p className="mt-2 text-[0.9375rem] text-pretty text-ink-2">
                   {[docStart, docEnd].filter(Boolean).join(" to ")}
                   {docStart || docEnd ? ", " : ""}
                   {formatDistance(docLength)}
                 </p>
-                <p className="mt-2 text-[15px] text-pretty text-ink-3">{NAV.guideToStart}</p>
+                <p className="mt-2 text-[0.9375rem] text-pretty text-ink-3">{NAV.guideToStart}</p>
               </div>
             ) : (
               <div className="mt-4">
                 <h1
                   className={
-                    dest ? "sr-only" : "mb-3 text-[28px] leading-[1.05] font-extrabold tracking-[-0.02em]"
+                    dest ? "sr-only" : "mb-3 text-[1.75rem] leading-[1.05] font-extrabold tracking-[-0.02em]"
                   }
                 >
                   {NAV.heading}
                 </h1>
                 <div>
                   {dest ? (
-                    <div className="flex items-center gap-3 rounded-[14px] border-[1.5px] border-line p-3">
+                    <div className="flex items-center gap-3 rounded-[0.875rem] border-[1.5px] border-line p-3">
                       <MapPin size={22} weight="bold" aria-hidden className="shrink-0 text-ink-2" />
                       <span className="min-w-0 flex-1">
                         <span className="block text-sm text-ink-3">{NAV.to}</span>
@@ -354,7 +354,7 @@ export default function GoApp({ to, doc, badDoc }: GoAppProps) {
                           role="radio"
                           aria-checked={on}
                           onClick={() => setPicked({ key: selKey, id: v.id })}
-                          className={`flex w-full items-center gap-3 rounded-[14px] border-[1.5px] p-3 text-left ${on ? "border-sign bg-surface-2" : "border-line bg-surface"}`}
+                          className={`flex w-full items-center gap-3 rounded-[0.875rem] border-[1.5px] p-3 text-left ${on ? "border-sign bg-surface-2" : "border-line bg-surface"}`}
                         >
                           <span
                             className={`flex size-6 shrink-0 items-center justify-center rounded-full border-[1.5px] ${on ? "border-sign bg-sign text-sign-ink" : "border-line"}`}
@@ -363,20 +363,20 @@ export default function GoApp({ to, doc, badDoc }: GoAppProps) {
                             {on ? <Check size={14} weight="bold" /> : null}
                           </span>
                           <span className="min-w-0 flex-1">
-                            <span className="num block text-[20px] leading-tight font-bold">{formatDuration(v.timeS)}</span>
-                            <span className="block text-[15px] text-ink-2">
+                            <span className="num block text-[1.25rem] leading-tight font-bold">{formatDuration(v.timeS)}</span>
+                            <span className="block text-[0.9375rem] text-ink-2">
                               {formatDistance(v.distanceM)}
                               {v.deltaM >= 10 ? `, ${optionTag(v)}` : ""}
                             </span>
                           </span>
                           <span className="flex shrink-0 flex-col items-end gap-1">
                             {v.shortest ? (
-                              <span className="rounded-[8px] bg-accent px-2 py-0.5 text-[12px] font-bold text-accent-ink">
+                              <span className="rounded-[0.5rem] bg-accent px-2 py-0.5 text-[0.8125rem] font-bold text-accent-ink">
                                 {NAV.shortest}
                               </span>
                             ) : null}
                             {v.fastest ? (
-                              <span className="rounded-[8px] border-[1.5px] border-line px-2 py-0.5 text-[12px] font-bold text-ink-2">
+                              <span className="rounded-[0.5rem] border-[1.5px] border-line px-2 py-0.5 text-[0.8125rem] font-bold text-ink-2">
                                 {NAV.fastest}
                               </span>
                             ) : null}
@@ -430,7 +430,7 @@ export default function GoApp({ to, doc, badDoc }: GoAppProps) {
               {busy === "locating" ? NAV.starting : busy === "routing" ? NAV.routing : NAV.start}
             </button>
             {error ? (
-              <p role="alert" className="mt-2 text-[15px] font-medium text-pretty text-danger">
+              <p role="alert" className="mt-2 text-[0.9375rem] font-medium text-pretty text-danger">
                 {error}
               </p>
             ) : (

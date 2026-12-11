@@ -1,7 +1,7 @@
 import { LngLatBounds, Map as MLMap, Marker, setWorkerUrl, getVersion, type GeoJSONSource } from "maplibre-gl";
 import { bbox } from "@/lib/geo";
 import { FILTER } from "@/lib/liveFilter";
-import { ensureMapWorker, mapStyleUrl } from "@/lib/map";
+import { ensureMapWorker, mapStyleUrl, remPx } from "@/lib/map";
 import { MODES } from "@/lib/modes";
 import type { Timeline } from "@/lib/timeline";
 import type { LngLat, RouteDoc } from "@/lib/types";
@@ -120,7 +120,7 @@ export class LiveMap {
   private padding() {
     const w = this.init.container.clientWidth;
     const h = this.init.container.clientHeight;
-    if (w >= 768) return { top: 48, bottom: 48, left: Math.min(448, Math.max(0, w - 220)), right: 48 };
+    if (w >= 768) return { top: 48, bottom: 48, left: Math.min(remPx(448), Math.max(0, w - 220)), right: 48 };
     return { top: Math.min(170, h / 3), bottom: Math.min(250, Math.max(0, h - 320)), left: 24, right: 24 };
   }
 

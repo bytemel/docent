@@ -82,19 +82,19 @@ export default function AskSheet({ destination, onClose }: Props) {
         role="dialog"
         aria-modal="true"
         aria-labelledby="ask-h"
-        className="panel flex max-h-[94dvh] w-full max-w-md flex-col overflow-hidden rounded-b-none sm:m-4 sm:rounded-b-[18px]"
+        className="panel flex max-h-[94dvh] w-full max-w-md flex-col overflow-hidden rounded-b-none sm:m-4 sm:rounded-b-[1.125rem]"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex min-h-0 flex-1 flex-col gap-5 overflow-y-auto p-5">
           <div className="flex items-start gap-3">
-            <span className="grid size-12 shrink-0 place-items-center rounded-[14px] bg-accent text-accent-ink">
+            <span className="grid size-12 shrink-0 place-items-center rounded-[0.875rem] bg-accent text-accent-ink">
               <PaperPlaneTiltIcon size={26} weight="bold" aria-hidden />
             </span>
             <div className="min-w-0 flex-1">
-              <h2 id="ask-h" className="text-[22px] font-extrabold leading-[1.1] tracking-[-0.02em] text-ink">
+              <h2 id="ask-h" className="text-[1.375rem] font-extrabold leading-[1.1] tracking-[-0.02em] text-ink">
                 {t.ask.heading}
               </h2>
-              <p className="mt-1 text-[14px] leading-snug text-ink-2 text-pretty">{t.ask.body}</p>
+              <p className="mt-1 text-[0.875rem] leading-snug text-ink-2 text-pretty">{t.ask.body}</p>
             </div>
             <button ref={closeRef} type="button" className="btn btn-icon btn-ghost -mr-2 -mt-2 shrink-0" aria-label={t.close} onClick={onClose}>
               <XIcon size={20} weight="bold" aria-hidden />
@@ -102,8 +102,8 @@ export default function AskSheet({ destination, onClose }: Props) {
           </div>
           <ol className="flex flex-col gap-2">
             {t.ask.steps.map((step, i) => (
-              <li key={step} className="flex items-center gap-3 text-[15px] font-semibold text-ink">
-                <span className="num grid size-7 shrink-0 place-items-center rounded-[9px] bg-sign text-[13px] font-bold text-sign-ink">
+              <li key={step} className="flex items-center gap-3 text-[0.9375rem] font-semibold text-ink">
+                <span className="num grid size-7 shrink-0 place-items-center rounded-[0.5625rem] bg-sign text-[0.8125rem] font-bold text-sign-ink">
                   {i + 1}
                 </span>
                 {step}
@@ -125,7 +125,7 @@ export default function AskSheet({ destination, onClose }: Props) {
             />
           </div>
           {destination ? (
-            <label className="flex min-h-11 cursor-pointer items-start gap-3 text-[15px] text-ink">
+            <label className="flex min-h-11 cursor-pointer items-start gap-3 text-[0.9375rem] text-ink">
               <input
                 type="checkbox"
                 className="mt-0.5 size-5 shrink-0 accent-[var(--ink)]"
@@ -137,7 +137,7 @@ export default function AskSheet({ destination, onClose }: Props) {
           ) : null}
           <figure className="flex flex-col gap-1.5">
             <figcaption className="text-sm font-semibold text-ink-2">{t.ask.linkLabel}</figcaption>
-            <p className="rounded-[14px] rounded-tl-[4px] bg-surface-2 p-3 text-[14px] leading-snug text-ink break-words">{text}</p>
+            <p className="rounded-[0.875rem] rounded-tl-[0.25rem] bg-surface-2 p-3 text-[0.875rem] leading-snug text-ink break-words">{text}</p>
           </figure>
         </div>
         <div className="flex shrink-0 flex-col gap-2 border-t border-line p-4 pb-[max(1rem,env(safe-area-inset-bottom))]">

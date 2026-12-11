@@ -42,7 +42,7 @@ export const GLYPH_ICON: Record<Glyph, Icon> = {
 
 export function GlyphTile({ glyph, size = "md", tone = "accent" }: { glyph: Glyph; size?: "sm" | "md" | "lg"; tone?: "accent" | "plain" }) {
   const I = GLYPH_ICON[glyph] ?? ArrowUp;
-  const box = size === "lg" ? "h-16 w-16 rounded-[14px]" : size === "md" ? "h-11 w-11 rounded-[12px]" : "h-9 w-9 rounded-[10px]";
+  const box = size === "lg" ? "h-16 w-16 rounded-[0.875rem]" : size === "md" ? "h-11 w-11 rounded-[0.75rem]" : "h-9 w-9 rounded-[0.625rem]";
   const px = size === "lg" ? 44 : size === "md" ? 26 : 20;
   const colour = tone === "accent" ? "bg-accent text-accent-ink" : "bg-surface-2 text-ink";
   return (
@@ -79,16 +79,16 @@ export default function DirectionPlate({
           onClick={onRepeat}
           title={PLAYER.repeatStep}
           aria-label={`${GLYPH_LABEL[glyph] ?? ""}. ${text} ${PLAYER.repeatStep}`}
-          className="flex min-w-0 flex-1 items-start gap-3 rounded-[14px] p-1 text-left"
+          className="flex min-w-0 flex-1 items-start gap-3 rounded-[0.875rem] p-1 text-left"
         >
           <GlyphTile glyph={glyph} size="lg" />
           <span key={index} className="dp-plate-in flex min-w-0 flex-col gap-1">
             {live ? (
-              <span className="text-xs font-bold uppercase tracking-wide opacity-75">{PLAYER.now.replace(":", "")}</span>
+              <span className="text-[0.8125rem] font-bold uppercase tracking-wide opacity-75">{PLAYER.now.replace(":", "")}</span>
             ) : (
-              <span ref={distRef} className="num text-[28px] font-bold leading-none sm:text-[32px] empty:hidden" />
+              <span ref={distRef} className="num text-[1.75rem] font-bold leading-none sm:text-[2rem] empty:hidden" />
             )}
-            <span className="text-[19px] font-bold leading-tight text-pretty sm:text-[21px]">{text}</span>
+            <span className="text-[1.1875rem] font-bold leading-tight text-pretty sm:text-[1.3125rem]">{text}</span>
           </span>
         </button>
         <VoiceToggle className="shrink-0 self-start border-transparent" />

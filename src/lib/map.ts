@@ -20,6 +20,11 @@ export function prefersReducedMotion(): boolean {
   return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 }
 
+export function remPx(px: number): number {
+  if (typeof window === "undefined") return px;
+  return px * ((parseFloat(getComputedStyle(document.documentElement).fontSize) || 16) / 16);
+}
+
 export const MAP_WORKER_PATH = "/maplibre/maplibre-gl-worker.mjs";
 
 export function ensureMapWorker(ml: { setWorkerUrl: (url: string) => void; getVersion?: () => string }): void {

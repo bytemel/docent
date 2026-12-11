@@ -47,26 +47,26 @@ export default function Sign({ arrow, distanceM, text, next, note, onRepeat, com
   const body = (
     <>
       <span
-        className={`flex shrink-0 items-center justify-center rounded-[14px] bg-accent text-accent-ink ${compact ? "size-16" : "size-20 sm:size-24"}`}
+        className={`flex shrink-0 items-center justify-center rounded-[0.875rem] bg-accent text-accent-ink ${compact ? "size-16" : "size-20 sm:size-24"}`}
         aria-hidden
       >
         <I size={compact ? 44 : 60} weight="bold" />
       </span>
       <span className="min-w-0 flex-1">
         {distanceM !== null ? (
-          <span className={`num block leading-none font-bold ${compact ? "text-[30px]" : "text-[38px] sm:text-[40px]"}`}>
+          <span className={`num block leading-none font-bold ${compact ? "text-[1.875rem]" : "text-[2.375rem] sm:text-[2.5rem]"}`}>
             {formatDistance(distanceM).split(" ")[0]}
             <span className="ml-1 text-[0.55em]">{formatDistance(distanceM).split(" ")[1]}</span>
           </span>
         ) : null}
         <span
           key={text}
-          className={`mt-1 block leading-tight font-bold text-balance ${compact ? "text-lg" : "text-[20px] sm:text-[24px]"}`}
+          className={`mt-1 block leading-tight font-bold text-balance ${compact ? "text-lg" : "text-[1.25rem] sm:text-[1.5rem]"}`}
         >
           {text}
         </span>
-        {next ? <span className="mt-1.5 line-clamp-2 text-[15px] font-medium opacity-75">{NAV.then(next)}</span> : null}
-        {note ? <span className="mt-2 inline-block rounded-[8px] bg-accent px-2 py-0.5 text-[15px] font-bold text-accent-ink">{note}</span> : null}
+        {next ? <span className="mt-1.5 line-clamp-2 text-[0.9375rem] font-medium opacity-75">{NAV.then(next)}</span> : null}
+        {note ? <span className="mt-2 inline-block rounded-[0.5rem] bg-accent px-2 py-0.5 text-[0.9375rem] font-bold text-accent-ink">{note}</span> : null}
       </span>
     </>
   );

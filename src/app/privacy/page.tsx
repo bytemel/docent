@@ -29,7 +29,7 @@ export default function PrivacyPage() {
           <ul className="mt-4 grid gap-3">
             {t.summary.map((s) => (
               <li key={s} className="flex gap-3 text-pretty">
-                <span className="mt-2 size-2 shrink-0 rounded-[2px] bg-accent" aria-hidden />
+                <span className="mt-2 size-2 shrink-0 rounded-[0.125rem] bg-accent" aria-hidden />
                 {s}
               </li>
             ))}
@@ -55,7 +55,7 @@ export default function PrivacyPage() {
               {t.thirdTitle}
             </h2>
             <p className={P}>{t.thirdLead}</p>
-            <dl className="mt-5 divide-y divide-line rounded-[18px] border-[1.5px] border-line bg-surface">
+            <dl className="mt-5 divide-y divide-line rounded-[1.125rem] border-[1.5px] border-line bg-surface">
               {t.third.map((x) => (
                 <div key={x.name} className="p-4 sm:p-5">
                   <dt className="font-extrabold text-balance">{x.name}</dt>

@@ -49,7 +49,7 @@ export default function HereMap({ point, target, onTap }: Props) {
     const target = first.current.target;
     if (target) {
       new maplibregl.Marker({
-        element: dot("grid size-7 place-items-center rounded-full border-2 border-surface bg-accent text-xs font-bold text-accent-ink shadow-float"),
+        element: dot("grid size-7 place-items-center rounded-full border-2 border-surface bg-accent text-[0.8125rem] font-bold text-accent-ink shadow-float"),
       })
         .setLngLat([target.lng, target.lat])
         .addTo(m)
