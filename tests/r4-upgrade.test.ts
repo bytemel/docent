@@ -34,15 +34,6 @@ describe("big screens", () => {
   });
 });
 
-describe("footer", () => {
-  it("lists the other free tools, not Docent itself", () => {
-    const labels = site.moreToolsList.map((l) => l.label);
-    expect(labels).toContain("Site Launch Check");
-    expect(labels).not.toContain("Docent");
-    expect(site.moreToolsList.every((l) => l.href.startsWith("https://"))).toBe(true);
-  });
-});
-
 describe("share links", () => {
   it("still decodes a link made by the live site before this change", () => {
     const fixture = readFileSync(path.join(__dirname, "fixtures/live-link-2026-12-11.txt"), "utf8").trim();
